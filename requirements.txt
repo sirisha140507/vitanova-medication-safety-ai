@@ -1,0 +1,20 @@
+# ==============================================================================
+# Team VitaNova - Unified Python Dependencies
+# AI-Based Medication Error Detection and Intelligent Safety Monitoring System
+# ==============================================================================
+
+# Core Web & API Framework (P3 - Kamalini)
+fastapi>=0.110.0
+uvicorn[standard]>=0.28.0
+pydantic>=2.6.0
+pydantic-settings>=2.2.0
+python-multipart>=0.0.9
+
+# Data Processing & Utilities (P4 - Abi)
+requests>=2.31.0
+
+# Optional Clinical BioBERT / PyTorch Extensions (P1 - Aswini)
+# Uncomment below lines if deploying full BioBERT deep learning pipelines:
+# torch>=2.2.0
+# transformers>=4.38.0
+# scikit-learn>=1.4.0

@@ -1,0 +1,170 @@
+{
+  "patients": [
+    {
+      "patient_id": "PAT-101",
+      "name": "Harold Jenkins",
+      "age": 74,
+      "gender": "Male",
+      "weight_kg": 68.5,
+      "creatinine_clearance_ml_min": 42.0,
+      "is_pregnant": false,
+      "conditions": [
+        "Atrial Fibrillation",
+        "Hypertension",
+        "Stage 3 Chronic Kidney Disease",
+        "Osteoarthritis"
+      ],
+      "allergies": [
+        "Penicillin",
+        "Sulfa Drugs"
+      ],
+      "current_medications": [
+        {
+          "drug_name": "Warfarin",
+          "dosage_mg": 5.0,
+          "frequency": "Once daily at bedtime",
+          "route": "Oral"
+        },
+        {
+          "drug_name": "Lisinopril",
+          "dosage_mg": 10.0,
+          "frequency": "Once daily in morning",
+          "route": "Oral"
+        },
+        {
+          "drug_name": "Metoprolol Succinate",
+          "dosage_mg": 50.0,
+          "frequency": "Once daily",
+          "route": "Oral"
+        }
+      ],
+      "notes": "Patient with chronic anticoagulation therapy for non-valvular AFib. Monitor renal parameters regularly."
+    },
+    {
+      "patient_id": "PAT-102",
+      "name": "Sarah Connor",
+      "age": 34,
+      "gender": "Female",
+      "weight_kg": 62.0,
+      "creatinine_clearance_ml_min": 95.0,
+      "is_pregnant": false,
+      "conditions": [
+        "Type 2 Diabetes Mellitus",
+        "Moderate Persistent Asthma",
+        "Seasonal Rhinitis"
+      ],
+      "allergies": [
+        "Aspirin",
+        "Ibuprofen",
+        "NSAIDs"
+      ],
+      "current_medications": [
+        {
+          "drug_name": "Metformin",
+          "dosage_mg": 850.0,
+          "frequency": "Twice daily with meals",
+          "route": "Oral"
+        },
+        {
+          "drug_name": "Albuterol Inhaler",
+          "dosage_mg": 0.18,
+          "frequency": "2 puffs every 4-6 hours PRN",
+          "route": "Inhalation"
+        },
+        {
+          "drug_name": "Fluticasone Propionate",
+          "dosage_mg": 0.1,
+          "frequency": "1 spray each nostril daily",
+          "route": "Nasal"
+        }
+      ],
+      "notes": "History of aspirin-exacerbated respiratory disease (AERD). Strict avoidance of COX-1 inhibitors."
+    },
+    {
+      "patient_id": "PAT-103",
+      "name": "Timmy Vance",
+      "age": 7,
+      "gender": "Male",
+      "weight_kg": 24.0,
+      "creatinine_clearance_ml_min": 110.0,
+      "is_pregnant": false,
+      "conditions": [
+        "Acute Otitis Media",
+        "Pediatric Eczema"
+      ],
+      "allergies": [],
+      "current_medications": [],
+      "notes": "Pediatric patient presenting with left ear pain and fever of 38.5C. Weight 24 kg. Weight-based dosing strictly required."
+    },
+    {
+      "patient_id": "PAT-104",
+      "name": "Elena Rostova",
+      "age": 62,
+      "gender": "Female",
+      "weight_kg": 71.0,
+      "creatinine_clearance_ml_min": 78.0,
+      "is_pregnant": false,
+      "conditions": [
+        "Coronary Artery Disease (Post-PCI Stent)",
+        "Hyperlipidemia",
+        "Gastroesophageal Reflux Disease (GERD)"
+      ],
+      "allergies": [
+        "Codeine"
+      ],
+      "current_medications": [
+        {
+          "drug_name": "Clopidogrel",
+          "dosage_mg": 75.0,
+          "frequency": "Once daily",
+          "route": "Oral"
+        },
+        {
+          "drug_name": "Atorvastatin",
+          "dosage_mg": 40.0,
+          "frequency": "Once daily at night",
+          "route": "Oral"
+        },
+        {
+          "drug_name": "Nitroglycerin",
+          "dosage_mg": 0.4,
+          "frequency": "Sublingual as needed for chest pain",
+          "route": "Sublingual"
+        }
+      ],
+      "notes": "Dual antiplatelet therapy completed 6 months ago, now on Clopidogrel monotherapy. Drug interaction vigilance needed for CYP2C19 inhibitors."
+    },
+    {
+      "patient_id": "PAT-105",
+      "name": "Marcus Brody",
+      "age": 49,
+      "gender": "Male",
+      "weight_kg": 83.0,
+      "creatinine_clearance_ml_min": 88.0,
+      "is_pregnant": false,
+      "conditions": [
+        "Bipolar I Disorder",
+        "Chronic Gouty Arthritis",
+        "Essential Tremor"
+      ],
+      "allergies": [
+        "ACE Inhibitors"
+      ],
+      "current_medications": [
+        {
+          "drug_name": "Lithium Carbonate",
+          "dosage_mg": 600.0,
+          "frequency": "Twice daily",
+          "route": "Oral"
+        },
+        {
+          "drug_name": "Allopurinol",
+          "dosage_mg": 300.0,
+          "frequency": "Once daily",
+          "route": "Oral"
+        }
+      ],
+      "notes": "Therapeutic lithium level monitored at 0.8 mEq/L. High sensitivity to NSAIDs, thiazides, and dehydration."
+    }
+  ]
+}

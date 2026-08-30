@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "backend_p3/main.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "frontend_p2/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "backend_p3/main.py"
+    },
+    {
+      "src": "/docs",
+      "dest": "backend_p3/main.py"
+    },
+    {
+      "src": "/openapi.json",
+      "dest": "backend_p3/main.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "frontend_p2/$1"
+    }
+  ]
+}

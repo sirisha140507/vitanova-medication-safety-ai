@@ -1,0 +1,214 @@
+{
+  "interactions": [
+    {
+      "drug_a": "warfarin",
+      "drug_b": "aspirin",
+      "severity": "CRITICAL_ERROR",
+      "risk_score": 95,
+      "mechanism": "Synergistic antiplatelet and anticoagulant effect causing significant hemostatic impairment.",
+      "clinical_impact": "Severe risk of major internal hemorrhage, gastrointestinal bleeding, and hemorrhagic stroke.",
+      "recommendation": "Avoid concurrent use unless strictly indicated (e.g. mechanical heart valve under close specialist monitoring). Consider alternative analgesic such as Acetaminophen."
+    },
+    {
+      "drug_a": "warfarin",
+      "drug_b": "ibuprofen",
+      "severity": "CRITICAL_ERROR",
+      "risk_score": 90,
+      "mechanism": "NSAID inhibition of platelet COX-1 and gastric mucosal prostaglandins combined with oral anticoagulation.",
+      "clinical_impact": "Major increase in gastrointestinal ulceration and life-threatening bleeding.",
+      "recommendation": "Contraindicated. Switch to Acetaminophen or non-systemic topical therapy. If NSAID is unavoidable, co-prescribe a PPI and monitor INR closely."
+    },
+    {
+      "drug_a": "sildenafil",
+      "drug_b": "nitroglycerin",
+      "severity": "CRITICAL_ERROR",
+      "risk_score": 98,
+      "mechanism": "Potentiation of nitric oxide-cGMP pathway causing profound systemic vasodilation.",
+      "clinical_impact": "Potentially fatal refractory hypotension, coronary hypoperfusion, and cardiovascular collapse.",
+      "recommendation": "Absolute Contraindication. Nitrates must NOT be administered within 24 hours of Sildenafil (48 hours for Tadalafil)."
+    },
+    {
+      "drug_a": "lithium",
+      "drug_b": "ibuprofen",
+      "severity": "CRITICAL_ERROR",
+      "risk_score": 88,
+      "mechanism": "NSAIDs decrease renal prostaglandin synthesis, reducing renal blood flow and lithium clearance.",
+      "clinical_impact": "Rapid rise in serum lithium concentration leading to acute neurotoxicity, renal failure, and seizures.",
+      "recommendation": "Avoid NSAIDs in lithium-treated patients. Use Acetaminophen for pain relief. If NSAID is required, reduce lithium dose by 30-50% and monitor serum levels daily."
+    },
+    {
+      "drug_a": "lithium",
+      "drug_b": "lisinopril",
+      "severity": "WARNING",
+      "risk_score": 75,
+      "mechanism": "ACE inhibitors reduce aldosterone secretion and renal sodium/lithium excretion.",
+      "clinical_impact": "Progressive accumulation of lithium resulting in symptomatic toxicity within weeks of initiation.",
+      "recommendation": "Monitor serum lithium levels weekly when initiating or adjusting ACE inhibitor dosage."
+    },
+    {
+      "drug_a": "clopidogrel",
+      "drug_b": "omeprazole",
+      "severity": "WARNING",
+      "risk_score": 70,
+      "mechanism": "Omeprazole competitively inhibits CYP2C19, blocking metabolic bioactivation of Clopidogrel.",
+      "clinical_impact": "Diminished antiplatelet efficacy and increased risk of recurrent stent thrombosis or ischemic events.",
+      "recommendation": "Avoid Omeprazole or Esomeprazole. Use Pantoprazole or H2-receptor antagonists (Famotidine) which exhibit minimal CYP2C19 inhibition."
+    },
+    {
+      "drug_a": "simvastatin",
+      "drug_b": "clarithromycin",
+      "severity": "CRITICAL_ERROR",
+      "risk_score": 92,
+      "mechanism": "Potent inhibition of CYP3A4 metabolism dramatically increases systemic statin bioavailability.",
+      "clinical_impact": "High risk of severe myopathy, marked CPK elevation, and fatal rhabdomyolysis.",
+      "recommendation": "Temporarily suspend Simvastatin during macrolide antibiotic course or select an alternative antibiotic like Azithromycin."
+    },
+    {
+      "drug_a": "metoprolol",
+      "drug_b": "albuterol",
+      "severity": "WARNING",
+      "risk_score": 65,
+      "mechanism": "Beta-blocker pharmacologic antagonism of Beta-2 adrenergic receptor agonist action.",
+      "clinical_impact": "Loss of bronchodilatory efficacy, increased airway resistance, and potential bronchospasm exacerbation in asthmatic patients.",
+      "recommendation": "Avoid beta-blockers in patients with active reactive airway disease. If essential, use cardioselective beta-blockers with extreme caution."
+    },
+    {
+      "drug_a": "tramadol",
+      "drug_b": "fluoxetine",
+      "severity": "CRITICAL_ERROR",
+      "risk_score": 85,
+      "mechanism": "Combined inhibition of serotonin reuptake leading to excessive central 5-HT receptor stimulation.",
+      "clinical_impact": "Serotonin Syndrome (hyperthermia, clonus, autonomic instability, delirium) and lowered seizure threshold.",
+      "recommendation": "Avoid concomitant administration. Monitor for autonomic and neuromuscular signs. Consider alternative non-serotonergic analgesics."
+    },
+    {
+      "drug_a": "ciprofloxacin",
+      "drug_b": "amiodarone",
+      "severity": "CRITICAL_ERROR",
+      "risk_score": 94,
+      "mechanism": "Additive prolongation of the cardiac ventricular repolarization interval (QTc).",
+      "clinical_impact": "Marked QTc prolongation with elevated risk of Torsades de Pointes and ventricular fibrillation.",
+      "recommendation": "Contraindicated. Perform baseline ECG and select an alternative antibiotic without QTc prolonging properties."
+    },
+    {
+      "drug_a": "methotrexate",
+      "drug_b": "amoxicillin",
+      "severity": "WARNING",
+      "risk_score": 72,
+      "mechanism": "Penicillins compete for renal tubular secretion with methotrexate.",
+      "clinical_impact": "Elevated serum methotrexate levels, increasing risk of bone marrow suppression and hepatotoxicity.",
+      "recommendation": "Monitor complete blood count and renal function closely when co-prescribing penicillins with methotrexate."
+    },
+    {
+      "drug_a": "lisinopril",
+      "drug_b": "spironolactone",
+      "severity": "WARNING",
+      "risk_score": 68,
+      "mechanism": "Dual suppression of the renin-angiotensin-aldosterone axis causing decreased renal potassium excretion.",
+      "clinical_impact": "Severe hyperkalemia (>5.5 mEq/L) leading to cardiac dysrhythmias and conduction blocks.",
+      "recommendation": "Routinely monitor serum potassium and creatinine within 1-2 weeks of concurrent therapy initiation."
+    },
+    {
+      "drug_a": "digoxin",
+      "drug_b": "amiodarone",
+      "severity": "WARNING",
+      "risk_score": 78,
+      "mechanism": "Amiodarone inhibits P-glycoprotein efflux pump, decreasing renal and non-renal clearance of digoxin.",
+      "clinical_impact": "Doubling of serum digoxin levels resulting in nausea, visual halos, AV block, and fatal arrhythmias.",
+      "recommendation": "Reduce Digoxin dose by 50% upon initiating Amiodarone and check serum levels in 7-10 days."
+    },
+    {
+      "drug_a": "ibuprofen",
+      "drug_b": "naproxen",
+      "severity": "WARNING",
+      "risk_score": 60,
+      "mechanism": "Duplicate non-selective NSAID therapy without additive therapeutic benefit.",
+      "clinical_impact": "Significantly elevated gastrointestinal bleeding risk and nephrotoxicity without superior pain control.",
+      "recommendation": "Avoid dual NSAID therapy. Use a single optimized NSAID regimen or add non-NSAID adjuncts."
+    }
+  ],
+  "drug_synonyms": {
+    "tylenol": "acetaminophen",
+    "paracetamol": "acetaminophen",
+    "panadol": "acetaminophen",
+    "coumadin": "warfarin",
+    "jantoven": "warfarin",
+    "plavix": "clopidogrel",
+    "advil": "ibuprofen",
+    "motrin": "ibuprofen",
+    "nurofen": "ibuprofen",
+    "aleve": "naproxen",
+    "naprosyn": "naproxen",
+    "glucophage": "metformin",
+    "viagra": "sildenafil",
+    "revatio": "sildenafil",
+    "cialis": "tadalafil",
+    "lipitor": "atorvastatin",
+    "zocor": "simvastatin",
+    "augmentin": "amoxicillin",
+    "amoxil": "amoxicillin",
+    "prozac": "fluoxetine",
+    "lopressor": "metoprolol",
+    "toprol": "metoprolol",
+    "zestril": "lisinopril",
+    "prinivil": "lisinopril",
+    "cipro": "ciprofloxacin",
+    "cordarone": "amiodarone",
+    "ultram": "tramadol",
+    "prilosec": "omeprazole",
+    "protonix": "pantoprazole",
+    "lanoxin": "digoxin",
+    "bactrim": "sulfamethoxazole",
+    "septra": "sulfamethoxazole"
+  },
+  "dosage_guidelines": {
+    "acetaminophen": {
+      "max_single_dose_mg": 1000,
+      "max_daily_dose_mg": 4000,
+      "pediatric_mg_per_kg": 15,
+      "pediatric_max_single_mg": 500
+    },
+    "ibuprofen": {
+      "max_single_dose_mg": 800,
+      "max_daily_dose_mg": 3200,
+      "pediatric_mg_per_kg": 10,
+      "pediatric_max_single_mg": 400
+    },
+    "amoxicillin": {
+      "max_single_dose_mg": 1000,
+      "max_daily_dose_mg": 3000,
+      "pediatric_mg_per_kg": 25,
+      "pediatric_max_single_mg": 500
+    },
+    "metformin": {
+      "max_single_dose_mg": 1000,
+      "max_daily_dose_mg": 2550,
+      "pediatric_mg_per_kg": 0,
+      "pediatric_max_single_mg": 0
+    },
+    "lisinopril": {
+      "max_single_dose_mg": 40,
+      "max_daily_dose_mg": 80,
+      "pediatric_mg_per_kg": 0.1,
+      "pediatric_max_single_mg": 5
+    },
+    "atorvastatin": {
+      "max_single_dose_mg": 80,
+      "max_daily_dose_mg": 80,
+      "pediatric_mg_per_kg": 0,
+      "pediatric_max_single_mg": 0
+    },
+    "warfarin": {
+      "max_single_dose_mg": 10,
+      "max_daily_dose_mg": 15,
+      "pediatric_mg_per_kg": 0.1,
+      "pediatric_max_single_mg": 2.5
+    },
+    "sildenafil": {
+      "max_single_dose_mg": 100,
+      "max_daily_dose_mg": 100,
+      "pediatric_mg_per_kg": 0,
+      "pediatric_max_single_mg": 0
+    }
+  }
+}

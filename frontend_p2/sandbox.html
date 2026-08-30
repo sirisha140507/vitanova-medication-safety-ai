@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitaNova.ai — Clinical Prescribing Sandbox &amp; Safety Decision Workstation</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans (UI) & JetBrains Mono (Data/Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="sandbox-page-body">
+
+  <!-- Ambient Light Atmosphere Blobs -->
+  <div class="ambient-glow glow-top-right"></div>
+  <div class="ambient-glow glow-bottom-left"></div>
+  <div class="ambient-glow glow-center"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="navbar-wrapper">
+    <nav class="navbar container-nav">
+      <!-- Brand & Back Button -->
+      <div class="brand-with-back">
+        <a href="index.html" class="brand-capsule">
+          <span class="brand-glow-core"></span>
+          <span class="brand-title">VitaNova<span class="brand-dot">.ai</span></span>
+        </a>
+        <a href="index.html" class="btn-back-home" title="Return to Overview Landing Page">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Overview</span>
+        </a>
+      </div>
+
+      <!-- Workstation Navigation Tabs -->
+      <div class="nav-links-menu" role="tablist">
+        <button type="button" class="nav-link-btn active" data-tab="sandbox" onclick="switchTab('sandbox')">
+          <span>Prescribing CDSS</span>
+        </button>
+        <button type="button" class="nav-link-btn" data-tab="knowledge-graph" onclick="switchTab('knowledge-graph')">
+          <span>Pharmacology Graph</span>
+        </button>
+        <button type="button" class="nav-link-btn" data-tab="audit" onclick="switchTab('audit')">
+          <span>Compliance &amp; Audit</span>
+        </button>
+        <button type="button" class="nav-link-btn" data-tab="architecture" onclick="switchTab('architecture')">
+          <span>Architecture</span>
+        </button>
+      </div>
+
+      <!-- Right Navigation Actions -->
+      <div class="nav-actions">
+        <!-- Scenario Selector Dropdown -->
+        <div class="scenario-dropdown-wrap">
+          <select id="globalScenarioSelect" class="scenario-select-clean" onchange="handlePresetSelect(this.value)">
+            <option value="">⚡ Switch Clinical Scenario...</option>
+            <option value="warfarin_aspirin">🔴 Warfarin + Aspirin (Fatal Bleed)</option>
+            <option value="penicillin_amox">🔴 Penicillin &rarr; Amoxicillin Allergy</option>
+            <option value="cipro_renal">🔴 Geriatric Ciprofloxacin Overdose</option>
+            <option value="nitrate_sildenafil">🔴 Sildenafil + Nitroglycerin</option>
+            <option value="safe_routine">🟢 Safe Routine (Metformin + Lisinopril)</option>
+          </select>
+        </div>
+
+        <!-- Audio Alert Chimes Toggle -->
+        <button type="button" class="btn-audio-toggle" id="btnAudioToggle" title="Toggle Clinical Audio Chimes (Web Audio API)" onclick="toggleAudioChimes()">
+          <svg id="iconAudioOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <svg id="iconAudioOff" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display: none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+
+        <!-- Engine Status Badge -->
+        <div class="engine-status-pill" id="backendStatusPill" title="FastAPI Real-Time Verification Service">
+          <span class="engine-dot-glow"></span>
+          <span id="backendStatusLabel">Engine: &lt;95ms</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Workstation Viewport -->
+  <main class="page-viewport workstation-viewport-main">
+    <div class="container">
+
+      <!-- ====================================================================
+           TAB 1: LIVE PRESCRIBING SANDBOX (THE CORE WORKSTATION)
+           ==================================================================== -->
+      <div id="tab-sandbox" class="tab-pane active">
+        
+        <!-- Preset Chips Selector -->
+        <div class="preset-chips-card">
+          <div class="chips-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Clinical Test Profiles:
+          </div>
+          <div class="chips-flex" id="presetChipsContainer">
+            <button type="button" class="chip-item active" data-preset="warfarin_aspirin">🔴 Warfarin + Aspirin (Fatal Bleed DDI)</button>
+            <button type="button" class="chip-item" data-preset="penicillin_amox">🔴 Penicillin Allergy &rarr; Amoxicillin</button>
+            <button type="button" class="chip-item" data-preset="cipro_renal">🔴 Geriatric Ciprofloxacin (Renal Overdose)</button>
+            <button type="button" class="chip-item" data-preset="nitrate_sildenafil">🔴 Nitroglycerin + Sildenafil (Hypotension)</button>
+            <button type="button" class="chip-item" data-preset="safe_routine">🟢 Safe Routine (Metformin + Lisinopril)</button>
+          </div>
+        </div>
+
+        <!-- Two-Column Prescribing Workspace -->
+        <div class="sandbox-two-col mt-4">
+          
+          <!-- LEFT COLUMN: Patient Intake & Prescription Order Form -->
+          <div class="panel-card intake-panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                Patient Clinical Profile &amp; Prescription Intake
+              </div>
+              <span class="patient-code-pill" id="displayPatientBadge">PAT-101</span>
+            </div>
+
+            <div class="panel-body">
+              <!-- Patient Demographics 3-Column -->
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label>Patient ID</label>
+                  <input type="text" id="patientId" class="clean-input" value="PAT-101" />
+                </div>
+                <div class="form-group">
+                  <label>Age (Years)</label>
+                  <input type="number" id="patientAge" class="clean-input" value="74" min="0" max="125" oninput="updateEgfrCalculation()" />
+                </div>
+                <div class="form-group">
+                  <label>Weight (kg)</label>
+                  <input type="number" id="patientWeight" class="clean-input" value="68.5" step="0.1" oninput="updateEgfrCalculation()" />
+                </div>
+              </div>
+
+              <!-- Renal Clearance Slider (eGFR) -->
+              <div class="form-group mt-3">
+                <div class="label-split">
+                  <label>Estimated eGFR / Kidney Function</label>
+                  <span class="egfr-tag" id="egfrStageTag">42 mL/min (Stage 3b CKD)</span>
+                </div>
+                <div class="slider-box">
+                  <input type="range" id="patientEgfr" min="10" max="120" value="42" class="clean-range" oninput="handleEgfrSlider(this.value)" />
+                  <div class="slider-ticks">
+                    <span>15 (ESRD)</span>
+                    <span>30 (Severe)</span>
+                    <span>60 (Moderate)</span>
+                    <span>90+ (Normal)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Documented Allergies Tag Input -->
+              <div class="form-group mt-3">
+                <label>Documented Allergies</label>
+                <div class="tags-container" id="allergiesPillsContainer"></div>
+                <div class="tag-input-row">
+                  <input type="text" id="newAllergyInput" class="clean-input tag-input-field" placeholder="Add allergy (e.g. Penicillin, Sulfa) and press Enter" />
+                  <button type="button" class="btn-tag-add" onclick="addAllergyTag()">Add Tag</button>
+                </div>
+              </div>
+
+              <!-- Active EHR Medications List -->
+              <div class="form-group mt-3">
+                <label>Current Active Medications (EHR)</label>
+                <div class="tags-container" id="activeMedsContainer"></div>
+                <div class="tag-input-row">
+                  <input type="text" id="newMedInput" class="clean-input tag-input-field" placeholder="Add current medication (e.g. Warfarin 5mg QD)" />
+                  <button type="button" class="btn-tag-add" onclick="addMedTag()">Add Med</button>
+                </div>
+              </div>
+
+              <!-- Prescription Order Section -->
+              <div class="section-divider">
+                <span>NEW PRESCRIPTION ORDER UNDER EVALUATION</span>
+              </div>
+
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label>Prescribed Drug <span class="req">*</span></label>
+                  <input type="text" id="rxDrugName" class="clean-input font-bold" value="Aspirin" placeholder="e.g. Aspirin, Amoxicillin" list="drugCatalogList" oninput="handleDrugInputHint(this.value)" />
+                  <datalist id="drugCatalogList"></datalist>
+                  <div class="input-hint" id="drugInputHint">Standard Antiplatelet / NSAID</div>
+                </div>
+                <div class="form-group">
+                  <label>Dosage (mg) <span class="req">*</span></label>
+                  <input type="number" id="rxDosage" class="clean-input" value="325" placeholder="e.g. 325" />
+                  <div class="input-hint">Daily ceiling: 4000mg</div>
+                </div>
+                <div class="form-group">
+                  <label>Frequency</label>
+                  <select id="rxFrequency" class="clean-input">
+                    <option value="Once daily (QD)" selected>Once daily (QD)</option>
+                    <option value="Twice daily (BID)">Twice daily (BID)</option>
+                    <option value="Three times daily (TID)">Three times daily (TID)</option>
+                    <option value="Four times daily (QID)">Four times daily (QID)</option>
+                    <option value="As needed (PRN)">As needed (PRN)</option>
+                    <option value="At bedtime (QHS)">At bedtime (QHS)</option>
+                  </select>
+                  <div class="input-hint">Dosing interval</div>
+                </div>
+              </div>
+
+              <!-- Free Text Clinical Notes for BioBERT -->
+              <div class="form-group mt-3">
+                <div class="label-split">
+                  <label>Doctor's Free-Text Consultation Notes</label>
+                  <span class="biobert-indicator">BioBERT Clinical NER Active</span>
+                </div>
+                <textarea id="clinicalNotes" class="clean-input clean-textarea" rows="3" placeholder="Enter clinical context, symptoms, or free-text prescription rationale for automated BioBERT entity extraction..."></textarea>
+              </div>
+
+              <!-- Form Action Buttons -->
+              <div class="form-footer-actions mt-4">
+                <button type="button" class="btn-execute-diagnostics" id="btnRunDiagnostics" onclick="runSafetyDiagnostics()">
+                  <span class="btn-spinner" id="btnSpinner" style="display: none;"></span>
+                  <svg id="btnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                  <span id="btnLabel">Run AI Safety Diagnostics</span>
+                </button>
+                <button type="button" class="btn-form-reset" onclick="resetIntakeForm()">
+                  Reset Form
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Real-Time Diagnostic Decision Output -->
+          <div class="panel-card output-panel" id="diagnosticCard">
+            <div class="panel-header">
+              <div class="panel-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                Real-Time Clinical Decision Support Output
+              </div>
+              <div class="engine-telemetry-badge" id="executionBadge">
+                <span class="engine-pulse-dot"></span>
+                <span id="executionLatency">Latency: 84ms (FastAPI Engine)</span>
+              </div>
+            </div>
+
+            <div class="panel-body">
+              <!-- Severity Hero Banner & Radial Risk Dial -->
+              <div class="severity-banner-card status-critical" id="riskHeroBanner">
+                <div class="banner-text-col">
+                  <div class="severity-pill-pill pill-critical" id="severityPill">
+                    <span class="pill-dot"></span>
+                    <span id="severityPillText">CRITICAL CONTRAINDICATION</span>
+                  </div>
+                  <h2 class="banner-heading" id="bannerTitle">High-Risk Drug Collision Identified</h2>
+                  <p class="banner-sub" id="bannerDesc">
+                    Concurrent administration creates severe synergistic antiplatelet &amp; anticoagulant impairment.
+                  </p>
+                </div>
+
+                <!-- Radial SVG Risk Score Gauge -->
+                <div class="dial-container">
+                  <svg viewBox="0 0 36 36" class="dial-svg">
+                    <path class="dial-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path id="gaugeProgressCircle" class="dial-progress stroke-rose" stroke-dasharray="95, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  </svg>
+                  <div class="dial-center">
+                    <span class="dial-score text-rose" id="gaugeScoreNumber">95</span>
+                    <span class="dial-caption">RISK / 100</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BioBERT Clinical Entity Extractor Insights Box -->
+              <div class="biobert-card mt-3" id="biobertBox">
+                <div class="biobert-title">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                  <span>BioBERT Clinical Entity Parser Findings</span>
+                </div>
+                <div class="entities-cloud" id="biobertEntitiesCloud">
+                  <span class="entity-chip chip-drug"><span class="entity-kind">DRUG:</span> Aspirin <span class="entity-accuracy">98%</span></span>
+                  <span class="entity-chip chip-symptom"><span class="entity-kind">SYMPTOM:</span> Headache <span class="entity-accuracy">95%</span></span>
+                  <span class="entity-chip chip-condition"><span class="entity-kind">DIAGNOSIS:</span> Atrial Fibrillation <span class="entity-accuracy">99%</span></span>
+                </div>
+              </div>
+
+              <!-- Itemized Interaction & Contraindication Breakdown -->
+              <div class="alerts-feed-box mt-3">
+                <div class="feed-heading">Detailed Pharmacological Clashes:</div>
+                <div class="alerts-stack" id="alertsListContainer">
+                  <div class="alert-row alert-row-critical">
+                    <div class="alert-row-top">
+                      <span class="alert-tag">DRUG_DRUG_INTERACTION</span>
+                      <span class="alert-score">Critical Severity (95/100)</span>
+                    </div>
+                    <div class="alert-row-content">
+                      <div class="alert-drugs"><strong>Involved:</strong> Aspirin (Prescribed) ⇄ Warfarin (Active EHR)</div>
+                      <div class="alert-desc"><strong>Mechanism:</strong> Synergistic platelet COX-1 inhibition and prothrombin antagonism causing severe hemostatic breakdown.</div>
+                      <div class="alert-warning-text"><strong>Clinical Impact:</strong> Elevated risk of major GI hemorrhage, epistaxis, and fatal hemorrhagic stroke.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AI Recommendations & Safe Replacement Drugs -->
+              <div class="recommendations-box mt-3" id="recommendationsCard">
+                <div class="rec-header">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <span>AI Clinical Action &amp; Safe Alternatives</span>
+                </div>
+                <ul class="rec-list" id="recommendationsList">
+                  <li><strong>Contraindicated:</strong> Withhold Aspirin in warfarin-anticoagulated patients unless mechanical valve protocol applies.</li>
+                  <li><strong>Safe Alternative:</strong> Switch to <strong>Acetaminophen (500mg PO PRN)</strong> for mild-to-moderate analgesia.</li>
+                </ul>
+              </div>
+
+              <!-- Action Controls Bar (Override, Sign, Export, Print) -->
+              <div class="output-actions-bar mt-4">
+                <div class="audit-id-badge">
+                  <span>Audit ID:</span> <code id="auditTrackingCode">chk_20260830_95a1bc</code>
+                </div>
+                <div class="actions-buttons-cluster">
+                  <button type="button" class="btn-action-outline" onclick="downloadFhirJsonReport()" title="Export JSON / FHIR clinical report">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    FHIR / JSON
+                  </button>
+                  <button type="button" class="btn-action-outline" onclick="printRxSafetySlip()" title="Generate printable prescription safety clearance slip">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    Print Slip
+                  </button>
+                  <button type="button" class="btn-action-danger" id="btnOverrideAction" onclick="openOverrideModal()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    Physician Override
+                  </button>
+                  <button type="button" class="btn-action-success" id="btnSignDispense" onclick="signAndDispenseOrder()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    Sign &amp; Dispense
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           TAB 2: PHARMACOLOGICAL KNOWLEDGE GRAPH VISUALIZER
+           ==================================================================== -->
+      <div id="tab-knowledge-graph" class="tab-pane">
+        <div class="panel-card graph-panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                Pharmacological Collision &amp; Interaction Knowledge Graph
+              </div>
+              <p class="panel-subtitle">Real-time topological visualization of enzymatic pathways, target receptors, and adverse drug collision vectors.</p>
+            </div>
+            <div class="legend-cluster">
+              <span class="legend-dot-item legend-rx"><span class="dot-color"></span> New Rx</span>
+              <span class="legend-dot-item legend-active"><span class="dot-color"></span> Active EHR</span>
+              <span class="legend-dot-item legend-enzyme"><span class="dot-color"></span> Enzyme / Receptor</span>
+              <span class="legend-dot-item legend-adverse"><span class="dot-color"></span> Adverse Event</span>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <div class="graph-svg-container" id="graphContainer">
+              <svg id="knowledgeGraphSvg" width="100%" height="480"></svg>
+            </div>
+
+            <div class="graph-detail-row mt-3">
+              <div class="detail-block">
+                <span class="detail-label">Active Collision Pathway:</span>
+                <span class="detail-value text-rose" id="graphCollisionPathway">Aspirin (COX-1) ──[Synergistic Anticoagulation]──► Warfarin (VKORC1) ──► Internal Hemorrhage</span>
+              </div>
+              <div class="detail-block">
+                <span class="detail-label">Metabolizing Vector:</span>
+                <span class="detail-value text-cyan" id="graphMetabolizingVector">CYP2C9 / Platelet Thromboxane A2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           TAB 3: COMPLIANCE, AUDIT TRAIL & OVERRIDE LOG
+           ==================================================================== -->
+      <div id="tab-audit" class="tab-pane">
+        <div class="panel-card audit-panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Clinical Compliance Audit Trail &amp; Override Log
+              </div>
+              <p class="panel-subtitle">Tamper-evident, SQLite-persisted chronological log with cryptographic SHA-256 verification hashes.</p>
+            </div>
+            <div class="audit-search-bar">
+              <input type="text" id="auditSearchInput" class="clean-input input-sm" placeholder="Search patient, drug, or clinician..." oninput="filterAuditLogs()" />
+              <select id="auditFilterStatus" class="clean-input input-sm" onchange="filterAuditLogs()">
+                <option value="ALL">All Statuses</option>
+                <option value="CRITICAL_ERROR">Critical Errors</option>
+                <option value="WARNING">Warnings</option>
+                <option value="SAFE">Safe Cleared</option>
+                <option value="OVERRIDDEN">Doctor Overridden</option>
+              </select>
+              <button type="button" class="btn-action-outline btn-sm" onclick="exportAuditTrailJson()">Export Log</button>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <div class="table-scroll-wrap">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Check ID</th>
+                    <th>Patient</th>
+                    <th>Prescribed Drug</th>
+                    <th>Status</th>
+                    <th>Risk</th>
+                    <th>Clinician Override Details</th>
+                    <th>Crypto Hash (SHA-256)</th>
+                  </tr>
+                </thead>
+                <tbody id="auditTableBody">
+                  <!-- Dynamic Rows populated in app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           TAB 4: SYSTEM ARCHITECTURE
+           ==================================================================== -->
+      <div id="tab-architecture" class="tab-pane">
+        
+        <div class="section-title-wrap text-center mt-2">
+          <span class="micro-badge">Pipeline Architecture</span>
+          <h2 class="section-main-heading">4-Stage Multi-Factorial Decision Engine</h2>
+          <p class="section-sub-text">How VitaNova intercepts prescription errors across lexical, statistical, and transformer layers.</p>
+        </div>
+
+        <div class="pipeline-flow-cards mt-4">
+          <div class="pipe-card">
+            <div class="pipe-number text-cyan">01</div>
+            <div class="pipe-icon-box text-cyan">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3 class="pipe-title">EHR Ingestion</h3>
+            <p class="pipe-desc">Aggregates active prescriptions, chronic ICD-10 diagnoses, renal parameters (eGFR/CrCl), age, and documented allergies into structured patient models.</p>
+            <div class="pipe-footer-tag">FHIR / Pydantic Schemas</div>
+          </div>
+
+          <div class="pipe-card">
+            <div class="pipe-number text-purple">02</div>
+            <div class="pipe-icon-box text-purple">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <h3 class="pipe-title">BioBERT NLP Parser</h3>
+            <p class="pipe-desc">Applies Named Entity Recognition (NER) on free-text physician consultation notes, isolating drug mentions, routes, and clinical findings with negation detection.</p>
+            <div class="pipe-footer-tag">ClinicalBERT / Transformers</div>
+          </div>
+
+          <div class="pipe-card">
+            <div class="pipe-number text-amber">03</div>
+            <div class="pipe-icon-box text-amber">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <h3 class="pipe-title">DDI &amp; Rules Matrix</h3>
+            <p class="pipe-desc">Evaluates 18,500+ pairwise interactions, duplicate NSAID therapies, pediatric mg/kg thresholds, and Beers criteria for elderly patients.</p>
+            <div class="pipe-footer-tag">RxNorm &amp; Beers Engine</div>
+          </div>
+
+          <div class="pipe-card">
+            <div class="pipe-number text-emerald">04</div>
+            <div class="pipe-icon-box text-emerald">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <h3 class="pipe-title">Safety Intercept</h3>
+            <p class="pipe-desc">Computes multi-level severity risk scores (0-100), outputs evidence-based recommendations, and logs audit entries with doctor override capabilities.</p>
+            <div class="pipe-footer-tag">FastAPI &amp; SQLite Persistence</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ====================================================================
+       INTERACTIVE MODALS & PRINT SLIPS
+       ==================================================================== -->
+
+  <!-- Clinician Override Modal -->
+  <div class="modal-backdrop" id="overrideModalBackdrop" style="display: none;">
+    <div class="modal-dialog-clean">
+      <div class="modal-header-clean">
+        <div class="modal-title-clean">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          Record Clinician Safety Override
+        </div>
+        <button class="modal-close-btn" onclick="closeOverrideModal()">&times;</button>
+      </div>
+      <div class="modal-body-clean">
+        <p class="modal-lead-clean">
+          You are overriding an AI clinical safety flag. This action is permanently timestamped, signed with your NPI, and recorded in the audit trail.
+        </p>
+        <div class="form-group mt-3">
+          <label>Clinician ID / NPI Number <span class="req">*</span></label>
+          <input type="text" id="overrideDoctorId" class="clean-input font-bold" value="DR-4091 (NPI-1928374650)" placeholder="e.g. DR-4091" />
+        </div>
+        <div class="form-group mt-3">
+          <label>Medical Justification &amp; Risk Mitigation Plan <span class="req">*</span></label>
+          <textarea id="overrideRationale" class="clean-input clean-textarea" rows="3" placeholder="Document clinical rationale (e.g. Patient monitored in ICU with continuous telemetry, co-prescribed PPI gastroprotection)..."></textarea>
+        </div>
+        <div class="form-group mt-2">
+          <label class="clean-checkbox-label">
+            <input type="checkbox" id="overrideAcknowledge" checked />
+            <span>I accept clinical responsibility for this override authorization.</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer-clean">
+        <button type="button" class="btn-action-outline" onclick="closeOverrideModal()">Cancel</button>
+        <button type="button" class="btn-action-danger" onclick="submitClinicianOverride()">Sign &amp; Authorize Override</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Prescription Safety Slip (Hidden on Screen, Active on Print) -->
+  <div id="printableRxSlip" class="printable-rx-slip">
+    <div class="slip-header">
+      <h2>VitaNova.ai • Clinical Decision Support Verification Slip</h2>
+      <p>Point-of-Care Pharmacological Clearance &amp; Safety Audit</p>
+    </div>
+    <hr />
+    <div class="slip-grid">
+      <div><strong>Patient ID:</strong> <span id="printPatientId">PAT-101</span></div>
+      <div><strong>Age / Weight:</strong> <span id="printAgeWeight">74 Yrs / 68.5 kg</span></div>
+      <div><strong>Prescribed Drug:</strong> <span id="printDrugName">Aspirin 325 mg</span></div>
+      <div><strong>Frequency:</strong> <span id="printFrequency">Once daily (QD)</span></div>
+      <div><strong>Assessment Status:</strong> <span id="printStatus">CRITICAL CONTRAINDICATION</span></div>
+      <div><strong>Evaluated Risk Score:</strong> <span id="printRiskScore">95 / 100</span></div>
+      <div><strong>Audit Tracking ID:</strong> <span id="printAuditId">chk_20260830_95a1bc</span></div>
+      <div><strong>Verification Time:</strong> <span id="printTimestamp">2026-08-30 20:50:00 UTC</span></div>
+    </div>
+    <hr />
+    <div class="slip-details">
+      <h3>Active Alerts &amp; Clinical Guidance:</h3>
+      <p id="printGuidance">Synergistic antiplatelet and anticoagulant effect with active Warfarin therapy. Caution advised.</p>
+    </div>
+    <div class="slip-footer">
+      <div class="sig-line">Prescribing Physician Signature / Stamp</div>
+      <div class="disclaimer">Generated by VitaNova.ai CDSS v2.0 • For clinical reference only.</div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <!-- Footer -->
+  <footer class="clean-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="brand-capsule footer-brand">
+          <span class="brand-glow-core"></span>
+          <span class="brand-title">VitaNova<span class="brand-dot">.ai</span></span>
+        </div>
+        <p class="footer-tagline">AI-Based Medication Error Detection &amp; Safety Monitoring System</p>
+        <p class="footer-sub">Artificial Intelligence &amp; Applications (AIA) Capstone Project • VitaNova CDSS</p>
+      </div>
+      <div class="footer-right">
+        <div class="footer-clock" id="liveClock">UTC: --:--:--</div>
+        <p class="copyright">&copy; 2026 Team VitaNova. Open-Source Clinical Decision Support Architecture.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

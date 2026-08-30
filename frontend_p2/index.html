@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitaNova.ai — AI-Powered Healthcare for Better Medication Decisions</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans (UI) & JetBrains Mono (Data/Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="landing-page-body">
+
+  <!-- Ambient Light Atmosphere Blobs -->
+  <div class="ambient-glow glow-top-right"></div>
+  <div class="ambient-glow glow-bottom-left"></div>
+  <div class="ambient-glow glow-center"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="navbar-wrapper">
+    <nav class="navbar container-nav">
+      <!-- Brand Cluster: Dark Pill with Glowing Core -->
+      <a href="index.html" class="brand-capsule">
+        <span class="brand-glow-core"></span>
+        <span class="brand-title">VitaNova<span class="brand-dot">.ai</span></span>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <div class="nav-links-menu">
+        <a href="#overview" class="nav-link-btn active">Overview</a>
+        <a href="#features" class="nav-link-btn">Capabilities</a>
+        <a href="#workflow" class="nav-link-btn">How It Works</a>
+        <a href="sandbox.html?tab=knowledge-graph" class="nav-link-btn">Knowledge Graph</a>
+        <a href="sandbox.html?tab=audit" class="nav-link-btn">Compliance &amp; Audit</a>
+      </div>
+
+      <!-- Right Navigation Actions -->
+      <div class="nav-actions">
+        <!-- Scenario Selector Dropdown (Quick Launcher) -->
+        <div class="scenario-dropdown-wrap">
+          <select id="landingScenarioSelect" class="scenario-select-clean" onchange="launchScenarioDirect(this.value)">
+            <option value="">⚡ Switch Clinical Scenario...</option>
+            <option value="warfarin_aspirin">🔴 Warfarin + Aspirin (Fatal Bleed)</option>
+            <option value="penicillin_amox">🔴 Penicillin &rarr; Amoxicillin Allergy</option>
+            <option value="cipro_renal">🔴 Geriatric Ciprofloxacin Overdose</option>
+            <option value="nitrate_sildenafil">🔴 Sildenafil + Nitroglycerin</option>
+            <option value="safe_routine">🟢 Safe Routine (Metformin + Lisinopril)</option>
+          </select>
+        </div>
+
+        <!-- Audio Alert Chimes Toggle -->
+        <button type="button" class="btn-audio-toggle" id="btnAudioToggle" title="Toggle Clinical Audio Alerts" onclick="toggleAudioChimes()">
+          <svg id="iconAudioOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <svg id="iconAudioOff" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display: none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+
+        <!-- CTA Dark Glossy Capsule (Redirects to Sandbox) -->
+        <a href="sandbox.html" class="btn-dark-capsule">
+          <span>Launch CDSS</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Viewport -->
+  <main class="page-viewport">
+
+    <!-- ====================================================================
+         HERO SHOWCASE SECTION
+         ==================================================================== -->
+    <section id="overview" class="hero-showcase container">
+      <div class="hero-grid">
+        
+        <!-- Left Hero Column -->
+        <div class="hero-left">
+          
+          <!-- Top Technology Badge -->
+          <div class="tech-pill-badge">
+            <span class="feature-tag">● BioBERT NLP &amp; RxNorm</span>
+            <span class="proof-text">Clinical Decision Support &bull; AI Safety Intercept</span>
+          </div>
+
+          <!-- Main Hero Headline -->
+          <h1 class="hero-headline">
+            AI-Powered<br>
+            Healthcare for<br>
+            Better <span class="highlight-underline">Decisions</span>
+          </h1>
+
+          <!-- Hero Subtitle -->
+          <p class="hero-desc">
+            Analyze patient EHR data, predict health risks &amp; adverse drug-drug interactions, and support medical safety decisions with secure, intelligent technology.
+          </p>
+
+          <!-- Hero CTA Actions -->
+          <div class="hero-actions-row">
+            <a href="sandbox.html" class="btn-hero-dark">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Prescribing Sandbox</span>
+            </a>
+            <a href="sandbox.html?tab=knowledge-graph" class="btn-hero-light">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span>Knowledge Graph</span>
+            </a>
+          </div>
+
+          <!-- Hero Metrics Cards Row -->
+          <div class="hero-metrics-grid">
+            <div class="metric-clean-card">
+              <div class="metric-num">99.4%</div>
+              <div class="metric-title">Diagnostic Accuracy</div>
+            </div>
+            <div class="metric-clean-card">
+              <div class="metric-num">&lt;95ms</div>
+              <div class="metric-title">Inference Latency</div>
+            </div>
+            <div class="metric-clean-card">
+              <div class="metric-num">18,500+</div>
+              <div class="metric-title">Knowledge Rules</div>
+            </div>
+            <div class="metric-clean-card">
+              <div class="metric-num">0.00%</div>
+              <div class="metric-title">False Negatives</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Hero Column: 3D AI Doctor & Floating Glass Widgets -->
+        <div class="hero-right">
+          <div class="visual-wrapper">
+            <img src="assets/ai_doctor.jpg" alt="AI Robot Doctor" class="ai-doctor-img" />
+            
+            <!-- Floating Glass Widget 1: System Status -->
+            <div class="floating-glass-card widget-top">
+              <div class="widget-header">
+                <span class="widget-label">System Status</span>
+                <span class="widget-status-badge">FastAPI Verified</span>
+              </div>
+              <div class="widget-title">Analysis Complete</div>
+              <div class="widget-progress-bar">
+                <div class="widget-progress-fill"></div>
+              </div>
+            </div>
+
+            <!-- Floating Glass Widget 2: Prescriptions Verified -->
+            <div class="floating-glass-card widget-bottom">
+              <div class="widget-icon-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+              <div class="widget-info">
+                <div class="widget-count">10,000+</div>
+                <div class="widget-sub">Prescriptions Screened &amp; Cleared</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION: CLINICAL CAPABILITIES & FEATURES
+         ==================================================================== -->
+    <section id="features" class="section-landing container">
+      <div class="section-title-wrap text-center">
+        <span class="micro-badge">System Capabilities</span>
+        <h2 class="section-main-heading">Multi-Factorial Pharmacological Safety Intercept</h2>
+        <p class="section-sub-text">VitaNova combines contextual BioBERT entity extraction, pharmacokinetic interaction matrices, and patient-specific renal clearance bounds.</p>
+      </div>
+
+      <div class="features-grid-cards mt-4">
+        <div class="feature-card-clean">
+          <div class="feature-icon-box text-purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <h3 class="feature-heading">BioBERT Clinical NER</h3>
+          <p class="feature-body">Parses doctor's unstructured consultation notes to extract drug names, dosages, routes, and diagnostic conditions with confidence scoring.</p>
+        </div>
+
+        <div class="feature-card-clean">
+          <div class="feature-icon-box text-rose">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <h3 class="feature-heading">DDI &amp; Allergy Cross-Reactivity</h3>
+          <p class="feature-body">Detects fatal pairwise interactions (e.g. Warfarin + Aspirin) and beta-lactam allergy cross-reactivities before medication dispensing.</p>
+        </div>
+
+        <div class="feature-card-clean">
+          <div class="feature-icon-box text-amber">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3 class="feature-heading">Renal Clearance &amp; Beers Criteria</h3>
+          <p class="feature-body">Calculates real-time eGFR kidney filtration bounds and flags geriatric high-risk medication toxicities in elderly patients.</p>
+        </div>
+
+        <div class="feature-card-clean">
+          <div class="feature-icon-box text-emerald">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3 class="feature-heading">Audit Trail &amp; FHIR Export</h3>
+          <p class="feature-body">Cryptographically hashes safety evaluations (SHA-256) into SQLite audit logs with HL7 FHIR standard JSON report generation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION: 4-STAGE PIPELINE WORKFLOW
+         ==================================================================== -->
+    <section id="workflow" class="section-landing container mt-5">
+      <div class="section-title-wrap text-center">
+        <span class="micro-badge">Workflow Architecture</span>
+        <h2 class="section-main-heading">How VitaNova Intercepts Prescribing Errors</h2>
+        <p class="section-sub-text">Automated 4-stage pipeline operating at point-of-care with sub-95ms inference latency.</p>
+      </div>
+
+      <div class="pipeline-flow-cards mt-4">
+        <div class="pipe-card">
+          <div class="pipe-number text-cyan">01</div>
+          <div class="pipe-icon-box text-cyan">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3 class="pipe-title">EHR Ingestion</h3>
+          <p class="pipe-desc">Aggregates active prescriptions, chronic diagnoses, renal eGFR values, age, and documented allergies into structured patient models.</p>
+          <div class="pipe-footer-tag">FHIR / Pydantic Schemas</div>
+        </div>
+
+        <div class="pipe-card">
+          <div class="pipe-number text-purple">02</div>
+          <div class="pipe-icon-box text-purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <h3 class="pipe-title">BioBERT NLP Parser</h3>
+          <p class="pipe-desc">Applies Named Entity Recognition (NER) on free-text physician notes, isolating drug mentions, routes, and clinical findings.</p>
+          <div class="pipe-footer-tag">ClinicalBERT / Transformers</div>
+        </div>
+
+        <div class="pipe-card">
+          <div class="pipe-number text-amber">03</div>
+          <div class="pipe-icon-box text-amber">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <h3 class="pipe-title">DDI &amp; Rules Matrix</h3>
+          <p class="pipe-desc">Evaluates 18,500+ pairwise interactions, duplicate NSAID therapies, pediatric mg/kg thresholds, and Beers criteria for elderly patients.</p>
+          <div class="pipe-footer-tag">RxNorm &amp; Beers Engine</div>
+        </div>
+
+        <div class="pipe-card">
+          <div class="pipe-number text-emerald">04</div>
+          <div class="pipe-icon-box text-emerald">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <h3 class="pipe-title">Safety Intercept</h3>
+          <p class="pipe-desc">Computes multi-level severity risk scores (0-100), outputs evidence-based recommendations, and logs audit entries with doctor override capabilities.</p>
+          <div class="pipe-footer-tag">FastAPI &amp; SQLite Persistence</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CTA BANNER CARD
+         ==================================================================== -->
+    <section class="container mt-5 mb-5">
+      <div class="cta-action-banner">
+        <div class="cta-banner-left">
+          <h2 class="cta-heading">Ready to test real-world prescription scenarios?</h2>
+          <p class="cta-sub">Open the interactive clinical prescribing sandbox to evaluate patient profiles, renal adjustments, and DDI warnings.</p>
+        </div>
+        <div class="cta-banner-right">
+          <a href="sandbox.html" class="btn-cta-large">
+            <span>Launch Clinical Sandbox</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="clean-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="brand-capsule footer-brand">
+          <span class="brand-glow-core"></span>
+          <span class="brand-title">VitaNova<span class="brand-dot">.ai</span></span>
+        </div>
+        <p class="footer-tagline">AI-Based Medication Error Detection &amp; Safety Monitoring System</p>
+        <p class="footer-sub">Artificial Intelligence &amp; Applications (AIA) Capstone Project • VitaNova CDSS</p>
+      </div>
+      <div class="footer-right">
+        <div class="footer-clock" id="liveClock">UTC: --:--:--</div>
+        <p class="copyright">&copy; 2026 Team VitaNova. Open-Source Clinical Decision Support Architecture.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

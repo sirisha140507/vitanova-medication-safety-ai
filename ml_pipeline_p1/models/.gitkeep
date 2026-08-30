@@ -1,0 +1,4 @@
+# Placeholder directory for pre-trained weights and Clinical BioBERT embeddings.
+# Example model targets:
+# - emilyalsentzer/Bio_ClinicalBERT
+# - d4data/biomedical-ner-all
