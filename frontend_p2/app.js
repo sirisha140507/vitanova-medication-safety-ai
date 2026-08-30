@@ -197,7 +197,7 @@ window.switchTab = function(tabId) {
 function initPresetChips() {
   const container = document.getElementById("presetChipsContainer");
   if (!container) return;
-  const chips = container.querySelectorAll(".chip-item, .btn-chip");
+  const chips = container.querySelectorAll(".preset-pill-item, .chip-item, .btn-chip");
   chips.forEach(chip => {
     chip.addEventListener("click", () => {
       chips.forEach(c => c.classList.remove("active"));
@@ -211,7 +211,7 @@ function initPresetChips() {
 
 window.handlePresetSelect = function(key) {
   if (!key) return;
-  const chips = document.querySelectorAll(".chip-item, .btn-chip");
+  const chips = document.querySelectorAll(".preset-pill-item, .chip-item, .btn-chip");
   chips.forEach(c => c.classList.toggle("active", c.getAttribute("data-preset") === key));
   loadPresetScenario(key);
   runSafetyDiagnostics();
@@ -1244,7 +1244,10 @@ function showToast(msg, type = "success") {
   if (!container) return;
   const toast = document.createElement("div");
   toast.className = `toast toast-${type}`;
-  toast.innerHTML = `<span>${type === "success" ? "✓" : "⚠"}</span> <span>${msg}</span>`;
+  const icon = type === "success"
+    ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`
+    : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+  toast.innerHTML = `<span class="toast-icon-box">${icon}</span> <span class="toast-text">${msg}</span>`;
   container.appendChild(toast);
   setTimeout(() => {
     toast.style.opacity = "0";

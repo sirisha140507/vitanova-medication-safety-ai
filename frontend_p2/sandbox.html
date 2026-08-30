@@ -56,12 +56,12 @@
         <!-- Scenario Selector Dropdown -->
         <div class="scenario-dropdown-wrap">
           <select id="globalScenarioSelect" class="scenario-select-clean" onchange="handlePresetSelect(this.value)">
-            <option value="">⚡ Switch Clinical Scenario...</option>
-            <option value="warfarin_aspirin">🔴 Warfarin + Aspirin (Fatal Bleed)</option>
-            <option value="penicillin_amox">🔴 Penicillin &rarr; Amoxicillin Allergy</option>
-            <option value="cipro_renal">🔴 Geriatric Ciprofloxacin Overdose</option>
-            <option value="nitrate_sildenafil">🔴 Sildenafil + Nitroglycerin</option>
-            <option value="safe_routine">🟢 Safe Routine (Metformin + Lisinopril)</option>
+            <option value="">Select Clinical Profile Case...</option>
+            <option value="warfarin_aspirin">Case 01: Warfarin + Aspirin (High Bleed Risk DDI)</option>
+            <option value="penicillin_amox">Case 02: Penicillin Cross-Reactivity (Amoxicillin)</option>
+            <option value="cipro_renal">Case 03: Geriatric Ciprofloxacin (Renal Clearance)</option>
+            <option value="nitrate_sildenafil">Case 04: Nitroglycerin + Sildenafil (Hypotension)</option>
+            <option value="safe_routine">Case 05: Baseline Metformin + Lisinopril (Cleared)</option>
           </select>
         </div>
 
@@ -89,18 +89,38 @@
            ==================================================================== -->
       <div id="tab-sandbox" class="tab-pane active">
         
-        <!-- Preset Chips Selector -->
+        <!-- Clinical Test Profiles Segmented Bar -->
         <div class="preset-chips-card">
           <div class="chips-title">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            Clinical Test Profiles:
+            <span>Clinical Test Profiles:</span>
           </div>
           <div class="chips-flex" id="presetChipsContainer">
-            <button type="button" class="chip-item active" data-preset="warfarin_aspirin">🔴 Warfarin + Aspirin (Fatal Bleed DDI)</button>
-            <button type="button" class="chip-item" data-preset="penicillin_amox">🔴 Penicillin Allergy &rarr; Amoxicillin</button>
-            <button type="button" class="chip-item" data-preset="cipro_renal">🔴 Geriatric Ciprofloxacin (Renal Overdose)</button>
-            <button type="button" class="chip-item" data-preset="nitrate_sildenafil">🔴 Nitroglycerin + Sildenafil (Hypotension)</button>
-            <button type="button" class="chip-item" data-preset="safe_routine">🟢 Safe Routine (Metformin + Lisinopril)</button>
+            <button type="button" class="preset-pill-item active" data-preset="warfarin_aspirin">
+              <span class="indicator-dot dot-critical"></span>
+              <span class="preset-name">Warfarin + Aspirin</span>
+              <span class="preset-tag tag-critical">Fatal DDI</span>
+            </button>
+            <button type="button" class="preset-pill-item" data-preset="penicillin_amox">
+              <span class="indicator-dot dot-critical"></span>
+              <span class="preset-name">Penicillin Allergy</span>
+              <span class="preset-tag tag-critical">Cross-Allergy</span>
+            </button>
+            <button type="button" class="preset-pill-item" data-preset="cipro_renal">
+              <span class="indicator-dot dot-warning"></span>
+              <span class="preset-name">Ciprofloxacin</span>
+              <span class="preset-tag tag-warning">Renal Clearance</span>
+            </button>
+            <button type="button" class="preset-pill-item" data-preset="nitrate_sildenafil">
+              <span class="indicator-dot dot-critical"></span>
+              <span class="preset-name">Nitrate + PDE-5</span>
+              <span class="preset-tag tag-critical">Hypotension</span>
+            </button>
+            <button type="button" class="preset-pill-item" data-preset="safe_routine">
+              <span class="indicator-dot dot-safe"></span>
+              <span class="preset-name">Metformin + Lisinopril</span>
+              <span class="preset-tag tag-safe">Safe Baseline</span>
+            </button>
           </div>
         </div>
 

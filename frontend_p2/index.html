@@ -43,12 +43,12 @@
         <!-- Scenario Selector Dropdown (Quick Launcher) -->
         <div class="scenario-dropdown-wrap">
           <select id="landingScenarioSelect" class="scenario-select-clean" onchange="launchScenarioDirect(this.value)">
-            <option value="">⚡ Switch Clinical Scenario...</option>
-            <option value="warfarin_aspirin">🔴 Warfarin + Aspirin (Fatal Bleed)</option>
-            <option value="penicillin_amox">🔴 Penicillin &rarr; Amoxicillin Allergy</option>
-            <option value="cipro_renal">🔴 Geriatric Ciprofloxacin Overdose</option>
-            <option value="nitrate_sildenafil">🔴 Sildenafil + Nitroglycerin</option>
-            <option value="safe_routine">🟢 Safe Routine (Metformin + Lisinopril)</option>
+            <option value="">Select Clinical Profile Case...</option>
+            <option value="warfarin_aspirin">Case 01: Warfarin + Aspirin (High Bleed Risk DDI)</option>
+            <option value="penicillin_amox">Case 02: Penicillin Cross-Reactivity (Amoxicillin)</option>
+            <option value="cipro_renal">Case 03: Geriatric Ciprofloxacin (Renal Clearance)</option>
+            <option value="nitrate_sildenafil">Case 04: Nitroglycerin + Sildenafil (Hypotension)</option>
+            <option value="safe_routine">Case 05: Baseline Metformin + Lisinopril (Cleared)</option>
           </select>
         </div>
 
@@ -80,7 +80,10 @@
           
           <!-- Top Technology Badge -->
           <div class="tech-pill-badge">
-            <span class="feature-tag">● BioBERT NLP &amp; RxNorm</span>
+            <span class="feature-tag">
+              <span class="live-dot-pulse"></span>
+              BioBERT NLP &amp; RxNorm
+            </span>
             <span class="proof-text">Clinical Decision Support &bull; AI Safety Intercept</span>
           </div>
 
