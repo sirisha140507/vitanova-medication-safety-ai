@@ -83,14 +83,15 @@
   padding: 0;
 }
 
-a,
-a:visited,
-a:hover,
-a:active,
-a:focus {
-  text-decoration: none !important;
-  color: inherit;
+a {
+  text-decoration: none;
   outline: none;
+}
+
+a:hover,
+a:focus,
+a:visited {
+  text-decoration: none;
 }
 
 html {
@@ -192,7 +193,6 @@ body {
   gap: 16px;
 }
 
-/* Brand Dark Capsule */
 .brand-capsule {
   display: inline-flex;
   align-items: center;
@@ -200,9 +200,17 @@ body {
   padding: 8px 18px 8px 14px;
   background: var(--obsidian-dark);
   border-radius: var(--radius-pill);
-  text-decoration: none;
+  color: #ffffff !important;
+  text-decoration: none !important;
   box-shadow: 0 4px 14px rgba(9, 13, 22, 0.15);
   transition: all 0.2s ease;
+}
+
+.brand-capsule,
+.brand-capsule:visited,
+.brand-capsule:hover {
+  color: #ffffff !important;
+  text-decoration: none !important;
 }
 
 .brand-capsule:hover {
@@ -330,7 +338,7 @@ body {
   height: 42px;
   padding: 0 22px;
   background: linear-gradient(135deg, #090d16 0%, #1e1b4b 100%);
-  color: #ffffff;
+  color: #ffffff !important;
   font-family: var(--font-sans);
   font-size: 0.88rem;
   font-weight: 700;
@@ -340,8 +348,18 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-decoration: none !important;
   box-shadow: var(--shadow-hero-btn);
   transition: all 0.25s ease;
+}
+
+.btn-dark-capsule,
+.btn-dark-capsule:visited,
+.btn-dark-capsule:hover,
+.btn-dark-capsule:active,
+.btn-dark-capsule span {
+  color: #ffffff !important;
+  text-decoration: none !important;
 }
 
 .btn-dark-capsule:hover {
