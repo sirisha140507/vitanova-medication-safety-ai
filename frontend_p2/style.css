@@ -83,6 +83,16 @@
   padding: 0;
 }
 
+a,
+a:visited,
+a:hover,
+a:active,
+a:focus {
+  text-decoration: none !important;
+  color: inherit;
+  outline: none;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -240,19 +250,25 @@ body {
   padding: 8px 18px;
   border-radius: var(--radius-pill);
   cursor: pointer;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: all 0.2s ease;
 }
 
 .nav-link-btn:hover {
   color: var(--text-primary);
   background: rgba(255, 255, 255, 0.9);
+  text-decoration: none !important;
 }
 
 .nav-link-btn.active {
   background: var(--obsidian-dark);
-  color: #ffffff;
+  color: #ffffff !important;
   font-weight: 700;
   box-shadow: 0 2px 8px rgba(9, 13, 22, 0.12);
+  text-decoration: none !important;
 }
 
 /* Nav Actions */
@@ -395,21 +411,12 @@ body {
   margin-bottom: 18px;
 }
 
-.highlight-underline {
-  position: relative;
+.highlight-gradient {
+  background: linear-gradient(135deg, #0284c7 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   display: inline-block;
-}
-
-.highlight-underline::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 4px;
-  width: 100%;
-  height: 8px;
-  background: rgba(56, 189, 248, 0.28);
-  border-radius: 4px;
-  z-index: -1;
+  font-weight: 800;
 }
 
 .hero-desc {
@@ -431,7 +438,7 @@ body {
   height: 50px;
   padding: 0 28px;
   background: linear-gradient(135deg, #090d16 0%, #1e1b4b 100%);
-  color: #ffffff;
+  color: #ffffff !important;
   font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 700;
@@ -441,12 +448,15 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  text-decoration: none !important;
   box-shadow: var(--shadow-hero-btn);
   transition: all 0.25s ease;
 }
 
 .btn-hero-dark:hover {
   transform: translateY(-2px);
+  color: #ffffff !important;
+  text-decoration: none !important;
   box-shadow: 0 16px 36px -4px rgba(99, 102, 241, 0.5);
 }
 
@@ -454,7 +464,7 @@ body {
   height: 50px;
   padding: 0 26px;
   background: rgba(255, 255, 255, 0.9);
-  color: var(--text-primary);
+  color: var(--text-primary) !important;
   font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 700;
@@ -464,13 +474,16 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  text-decoration: none !important;
   box-shadow: var(--shadow-sm);
   transition: all 0.2s ease;
 }
 
 .btn-hero-light:hover {
   background: #ffffff;
+  color: var(--text-primary) !important;
   border-color: rgba(15, 23, 42, 0.15);
+  text-decoration: none !important;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
 }
 
