@@ -21,6 +21,8 @@ class PatientData(BaseModel):
     age: Optional[int] = Field(None, example=74, ge=0, le=130)
     gender: Optional[str] = Field(None, example="Male")
     weight_kg: Optional[float] = Field(None, example=68.5, ge=0.5, le=500.0)
+    height_cm: Optional[float] = Field(None, example=172.0, ge=30.0, le=300.0)
+    bmi: Optional[float] = Field(None, example=23.15)
     creatinine_clearance_ml_min: Optional[float] = Field(None, example=42.0)
     is_pregnant: Optional[bool] = Field(False, example=False)
     allergies: List[str] = Field(default_factory=list, example=["Penicillin", "Sulfa Drugs"])
@@ -33,8 +35,11 @@ class PatientData(BaseModel):
 
 class PrescriptionCheckRequest(BaseModel):
     patient_id: Optional[str] = Field(None, example="PAT-101")
+    patient_name: Optional[str] = Field(None, example="Eleanor Vance")
     age: Optional[int] = Field(None, example=74)
     weight_kg: Optional[float] = Field(None, example=68.5)
+    height_cm: Optional[float] = Field(None, example=172.0)
+    bmi: Optional[float] = Field(None, example=23.15)
     creatinine_clearance_ml_min: Optional[float] = Field(None, example=42.0)
     is_pregnant: Optional[bool] = Field(False, example=False)
     allergies: List[str] = Field(default_factory=list, example=["Penicillin"])

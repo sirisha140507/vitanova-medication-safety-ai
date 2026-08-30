@@ -132,25 +132,59 @@
             <div class="panel-header">
               <div class="panel-title">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
-                Patient Clinical Profile &amp; Prescription Intake
+                <span>Patient Profile &amp; Intake</span>
               </div>
-              <span class="patient-code-pill" id="displayPatientBadge">PAT-101</span>
+              <div class="header-actions-cluster">
+                <button type="button" class="btn-intake-wizard-trigger" onclick="openPatientIntakeModal()" title="Launch step-by-step patient biometric & prescription wizard">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+                  <span>Intake Wizard</span>
+                </button>
+                <span class="patient-code-pill" id="displayPatientBadge">PAT-101</span>
+              </div>
             </div>
 
             <div class="panel-body">
-              <!-- Patient Demographics 3-Column -->
+              <!-- Patient Demographics: Name, ID, Age -->
               <div class="form-row-3">
                 <div class="form-group">
-                  <label>Patient ID</label>
+                  <label>Patient Full Name</label>
+                  <input type="text" id="patientName" class="clean-input font-bold" value="Eleanor Vance" placeholder="e.g. Eleanor Vance" />
+                </div>
+                <div class="form-group">
+                  <label>Patient ID / MRN</label>
                   <input type="text" id="patientId" class="clean-input" value="PAT-101" />
                 </div>
                 <div class="form-group">
                   <label>Age (Years)</label>
-                  <input type="number" id="patientAge" class="clean-input" value="74" min="0" max="125" oninput="updateEgfrCalculation()" />
+                  <div class="input-with-unit">
+                    <input type="number" id="patientAge" class="clean-input" value="74" min="0" max="125" oninput="updateEgfrCalculation()" />
+                    <span class="unit-badge">Yrs</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Standard Physical Biometrics: Weight (kg), Height (cm), Live BMI -->
+              <div class="form-row-3 mt-3">
+                <div class="form-group">
+                  <label>Weight (Standard kg)</label>
+                  <div class="input-with-unit">
+                    <input type="number" id="patientWeight" class="clean-input" value="68.5" step="0.1" oninput="updateEgfrCalculation()" />
+                    <span class="unit-badge">kg</span>
+                  </div>
                 </div>
                 <div class="form-group">
-                  <label>Weight (kg)</label>
-                  <input type="number" id="patientWeight" class="clean-input" value="68.5" step="0.1" oninput="updateEgfrCalculation()" />
+                  <label>Height (Standard cm)</label>
+                  <div class="input-with-unit">
+                    <input type="number" id="patientHeight" class="clean-input" value="172" step="0.5" oninput="updateEgfrCalculation()" />
+                    <span class="unit-badge">cm</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Calculated BMI Metric</label>
+                  <div class="bmi-display-box" id="patientBmiBox">
+                    <span class="bmi-num" id="patientBmiValue">23.2</span>
+                    <span class="bmi-status text-emerald" id="patientBmiStatus">Normal</span>
+                  </div>
                 </div>
               </div>
 
@@ -204,10 +238,27 @@
                   <div class="input-hint" id="drugInputHint">Standard Antiplatelet / NSAID</div>
                 </div>
                 <div class="form-group">
-                  <label>Dosage (mg) <span class="req">*</span></label>
-                  <input type="number" id="rxDosage" class="clean-input" value="325" placeholder="e.g. 325" />
+                  <label>Amount / Dosage (mg) <span class="req">*</span></label>
+                  <div class="input-with-unit">
+                    <input type="number" id="rxDosage" class="clean-input" value="325" placeholder="e.g. 325" />
+                    <span class="unit-badge">mg</span>
+                  </div>
                   <div class="input-hint">Daily ceiling: 4000mg</div>
                 </div>
+                <div class="form-group">
+                  <label>Administration Route</label>
+                  <select id="rxRoute" class="clean-input">
+                    <option value="Oral (PO)" selected>Oral (PO)</option>
+                    <option value="Intravenous (IV)">Intravenous (IV)</option>
+                    <option value="Sublingual (SL)">Sublingual (SL)</option>
+                    <option value="Inhalation">Inhalation</option>
+                    <option value="Subcutaneous (SC)">Subcutaneous (SC)</option>
+                  </select>
+                  <div class="input-hint">Standard PO route</div>
+                </div>
+              </div>
+
+              <div class="form-row-2 mt-2">
                 <div class="form-group">
                   <label>Frequency</label>
                   <select id="rxFrequency" class="clean-input">
@@ -218,17 +269,14 @@
                     <option value="As needed (PRN)">As needed (PRN)</option>
                     <option value="At bedtime (QHS)">At bedtime (QHS)</option>
                   </select>
-                  <div class="input-hint">Dosing interval</div>
                 </div>
-              </div>
-
-              <!-- Free Text Clinical Notes for BioBERT -->
-              <div class="form-group mt-3">
-                <div class="label-split">
-                  <label>Doctor's Free-Text Consultation Notes</label>
-                  <span class="biobert-indicator">BioBERT Clinical NER Active</span>
+                <div class="form-group">
+                  <div class="label-split">
+                    <label>Doctor's Consultation Notes</label>
+                    <span class="biobert-indicator">BioBERT NER</span>
+                  </div>
+                  <input type="text" id="clinicalNotes" class="clean-input" value="Patient with chronic AFib on therapeutic Warfarin. Prescribed Aspirin 325mg daily for headache." placeholder="Enter clinical context, symptoms, or free-text rationale..." />
                 </div>
-                <textarea id="clinicalNotes" class="clean-input clean-textarea" rows="3" placeholder="Enter clinical context, symptoms, or free-text prescription rationale for automated BioBERT entity extraction..."></textarea>
               </div>
 
               <!-- Form Action Buttons -->
@@ -466,7 +514,7 @@
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             </div>
             <h3 class="pipe-title">EHR Ingestion</h3>
-            <p class="pipe-desc">Aggregates active prescriptions, chronic ICD-10 diagnoses, renal parameters (eGFR/CrCl), age, and documented allergies into structured patient models.</p>
+            <p class="pipe-desc">Aggregates active prescriptions, chronic ICD-10 diagnoses, renal parameters (eGFR/CrCl), age, weight, height, and documented allergies.</p>
             <div class="pipe-footer-tag">FHIR / Pydantic Schemas</div>
           </div>
 
@@ -506,8 +554,185 @@
   </main>
 
   <!-- ====================================================================
-       INTERACTIVE MODALS & PRINT SLIPS
+       INTERACTIVE PATIENT INTAKE & PRESCRIPTION MODAL
        ==================================================================== -->
+  <div class="modal-backdrop" id="patientIntakeModal" style="display: none;">
+    <div class="modal-dialog-large">
+      <div class="modal-header-clean">
+        <div class="modal-title-wrap">
+          <div class="modal-icon-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+          </div>
+          <div>
+            <h3 class="modal-title-clean">Patient Clinical Intake &amp; Prescription Order</h3>
+            <p class="modal-sub-clean">Enter patient biometrics and order parameters for real-time BioBERT &amp; DDI safety analysis.</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closePatientIntakeModal()">&times;</button>
+      </div>
+
+      <div class="modal-body-clean scrollable-modal-body">
+        
+        <!-- Preset Quick Bar -->
+        <div class="modal-quick-presets">
+          <span class="quick-preset-label">Quick Clinical Presets:</span>
+          <div class="quick-preset-chips">
+            <button type="button" class="mini-preset-btn" onclick="fillModalPreset('warfarin_aspirin')">Warfarin + Aspirin (DDI)</button>
+            <button type="button" class="mini-preset-btn" onclick="fillModalPreset('penicillin_amox')">Penicillin Allergy</button>
+            <button type="button" class="mini-preset-btn" onclick="fillModalPreset('cipro_renal')">Geriatric Renal Overdose</button>
+            <button type="button" class="mini-preset-btn" onclick="fillModalPreset('nitrate_sildenafil')">Nitrate + Sildenafil</button>
+            <button type="button" class="mini-preset-btn" onclick="fillModalPreset('safe_routine')">Safe Routine</button>
+          </div>
+        </div>
+
+        <!-- Section 1: Patient Demographics & Standard Biometric Units -->
+        <div class="modal-section-group mt-3">
+          <div class="modal-section-title">
+            <span class="section-step-num">1</span>
+            <span>Patient Identity &amp; Standard Biometric Vitals</span>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-group">
+              <label>Patient Full Name <span class="req">*</span></label>
+              <input type="text" id="modalPatientName" class="clean-input font-bold" value="Eleanor Vance" placeholder="e.g. Eleanor Vance" />
+            </div>
+            <div class="form-group">
+              <label>Patient ID / MRN</label>
+              <input type="text" id="modalPatientId" class="clean-input" value="PAT-101" placeholder="e.g. PAT-101" />
+            </div>
+            <div class="form-group">
+              <label>Age (Years) <span class="req">*</span></label>
+              <div class="input-with-unit">
+                <input type="number" id="modalPatientAge" class="clean-input" value="74" min="0" max="125" oninput="updateModalBmiAndEgfr()" />
+                <span class="unit-badge">Years</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row-3 mt-3">
+            <div class="form-group">
+              <label>Weight (Standard kg) <span class="req">*</span></label>
+              <div class="input-with-unit">
+                <input type="number" id="modalPatientWeight" class="clean-input" value="68.5" step="0.1" min="1" max="400" oninput="updateModalBmiAndEgfr()" />
+                <span class="unit-badge">kg</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Height (Standard cm) <span class="req">*</span></label>
+              <div class="input-with-unit">
+                <input type="number" id="modalPatientHeight" class="clean-input" value="172" step="0.5" min="30" max="250" oninput="updateModalBmiAndEgfr()" />
+                <span class="unit-badge">cm</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Calculated BMI Metric</label>
+              <div class="bmi-display-box" id="modalBmiBox">
+                <span class="bmi-num" id="modalBmiValue">23.2</span>
+                <span class="bmi-status text-emerald" id="modalBmiStatus">Normal (18.5 - 24.9)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Renal Filtration Rate (eGFR) -->
+          <div class="form-group mt-3">
+            <div class="label-split">
+              <label>Renal Clearance / eGFR (Kidney Function)</label>
+              <span class="egfr-tag" id="modalEgfrTag">42 mL/min (Stage 3b Moderate-Severe CKD)</span>
+            </div>
+            <div class="slider-box">
+              <input type="range" id="modalPatientEgfr" min="10" max="120" value="42" class="clean-range" oninput="updateModalEgfrLabel(this.value)" />
+              <div class="slider-ticks">
+                <span>15 (ESRD)</span>
+                <span>30 (Severe)</span>
+                <span>60 (Moderate)</span>
+                <span>90+ (Normal)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Documented Allergies -->
+          <div class="form-group mt-3">
+            <label>Documented Patient Allergies</label>
+            <div class="tags-container" id="modalAllergiesContainer"></div>
+            <div class="tag-input-row">
+              <input type="text" id="modalNewAllergyInput" class="clean-input tag-input-field" placeholder="Add allergy (e.g. Penicillin, Sulfa) and press Enter" />
+              <button type="button" class="btn-tag-add" onclick="addModalAllergyTag()">Add Tag</button>
+            </div>
+          </div>
+
+          <!-- Active Medications (EHR) -->
+          <div class="form-group mt-3">
+            <label>Current Active Medications (EHR Chart)</label>
+            <div class="tags-container" id="modalActiveMedsContainer"></div>
+            <div class="tag-input-row">
+              <input type="text" id="modalNewMedInput" class="clean-input tag-input-field" placeholder="Add active medication (e.g. Warfarin 5mg QD)" />
+              <button type="button" class="btn-tag-add" onclick="addModalMedTag()">Add Med</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: New Prescription Order & Dosage -->
+        <div class="modal-section-group mt-4">
+          <div class="modal-section-title">
+            <span class="section-step-num">2</span>
+            <span>New Prescription Order &amp; Dosage Amount</span>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-group">
+              <label>Prescribed Drug Name <span class="req">*</span></label>
+              <input type="text" id="modalRxDrug" class="clean-input font-bold" value="Aspirin" placeholder="e.g. Aspirin, Amoxicillin" list="drugCatalogList" />
+            </div>
+            <div class="form-group">
+              <label>Dosage Amount (mg) <span class="req">*</span></label>
+              <div class="input-with-unit">
+                <input type="number" id="modalRxDosage" class="clean-input" value="325" placeholder="e.g. 325" />
+                <span class="unit-badge">mg</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Administration Route</label>
+              <select id="modalRxRoute" class="clean-input">
+                <option value="Oral (PO)" selected>Oral (PO)</option>
+                <option value="Intravenous (IV)">Intravenous (IV)</option>
+                <option value="Sublingual (SL)">Sublingual (SL)</option>
+                <option value="Inhalation">Inhalation</option>
+                <option value="Subcutaneous (SC)">Subcutaneous (SC)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2 mt-3">
+            <div class="form-group">
+              <label>Dosing Frequency</label>
+              <select id="modalRxFreq" class="clean-input">
+                <option value="Once daily (QD)" selected>Once daily (QD)</option>
+                <option value="Twice daily (BID)">Twice daily (BID)</option>
+                <option value="Three times daily (TID)">Three times daily (TID)</option>
+                <option value="Four times daily (QID)">Four times daily (QID)</option>
+                <option value="As needed (PRN)">As needed (PRN)</option>
+                <option value="At bedtime (QHS)">At bedtime (QHS)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Clinical Notes / Consultation Free-Text (for BioBERT Parser)</label>
+              <input type="text" id="modalClinicalNotes" class="clean-input" value="Patient with chronic AFib on Warfarin presents with headache. Prescribed Aspirin 325mg daily." placeholder="Document symptoms, indication, or free-text rationale..." />
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer-clean">
+        <button type="button" class="btn-action-outline" onclick="closePatientIntakeModal()">Cancel</button>
+        <button type="button" class="btn-hero-dark" onclick="submitModalAndLaunchSandbox()">
+          <span>Launch AI Safety Evaluation</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Clinician Override Modal -->
   <div class="modal-backdrop" id="overrideModalBackdrop" style="display: none;">
@@ -553,8 +778,9 @@
     </div>
     <hr />
     <div class="slip-grid">
+      <div><strong>Patient Name:</strong> <span id="printPatientName">Eleanor Vance</span></div>
       <div><strong>Patient ID:</strong> <span id="printPatientId">PAT-101</span></div>
-      <div><strong>Age / Weight:</strong> <span id="printAgeWeight">74 Yrs / 68.5 kg</span></div>
+      <div><strong>Age / Weight / Height:</strong> <span id="printAgeWeight">74 Yrs / 68.5 kg / 172 cm (BMI: 23.2)</span></div>
       <div><strong>Prescribed Drug:</strong> <span id="printDrugName">Aspirin 325 mg</span></div>
       <div><strong>Frequency:</strong> <span id="printFrequency">Once daily (QD)</span></div>
       <div><strong>Assessment Status:</strong> <span id="printStatus">CRITICAL CONTRAINDICATION</span></div>

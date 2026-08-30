@@ -16,14 +16,17 @@ let currentAssessment = null;
 
 // Clinical Patient State
 let activePatient = {
+  name: "Eleanor Vance",
   patient_id: "PAT-101",
   age: 74,
   weight_kg: 68.5,
+  height_cm: 172.0,
   egfr: 42,
   allergies: ["Penicillin", "Sulfa Drugs"],
   current_meds: ["Warfarin (5mg QD)", "Lisinopril (10mg QD)", "Metoprolol Succinate (50mg QD)"],
   rx_drug: "Aspirin",
   rx_dosage: 325,
+  rx_route: "Oral (PO)",
   rx_freq: "Once daily (QD)",
   notes: "Patient with AFib on Warfarin presents with tension headache. Prescribed Aspirin 325mg daily for secondary cardioprotection."
 };
@@ -31,62 +34,77 @@ let activePatient = {
 // 5 Comprehensive Clinical Test Scenarios
 const PRESET_SCENARIOS = {
   warfarin_aspirin: {
+    name: "Eleanor Vance",
     patient_id: "PAT-101",
     age: 74,
     weight_kg: 68.5,
+    height_cm: 172.0,
     egfr: 42,
     allergies: ["Penicillin", "Sulfa Drugs"],
     current_meds: ["Warfarin (5mg QD)", "Lisinopril (10mg QD)", "Metoprolol Succinate (50mg QD)"],
     rx_drug: "Aspirin",
     rx_dosage: 325,
+    rx_route: "Oral (PO)",
     rx_freq: "Once daily (QD)",
     notes: "Patient with chronic AFib on therapeutic Warfarin. Prescribed Aspirin 325mg daily. Monitor INR and renal parameters."
   },
   penicillin_amox: {
-    patient_id: "PAT-101",
-    age: 74,
-    weight_kg: 68.5,
-    egfr: 42,
+    name: "Arthur Dent",
+    patient_id: "PAT-103",
+    age: 48,
+    weight_kg: 76.0,
+    height_cm: 178.0,
+    egfr: 88,
     allergies: ["Penicillin"],
-    current_meds: ["Warfarin (5mg QD)", "Lisinopril (10mg QD)"],
+    current_meds: ["Lisinopril (10mg QD)"],
     rx_drug: "Amoxicillin",
     rx_dosage: 500,
+    rx_route: "Oral (PO)",
     rx_freq: "Three times daily (TID)",
     notes: "Suspected upper respiratory bacterial infection. Prescribed broad-spectrum Amoxicillin 500mg TID oral for 7 days."
   },
   cipro_renal: {
+    name: "Margaret Thatcher",
     patient_id: "PAT-105",
     age: 78,
     weight_kg: 62.0,
+    height_cm: 160.0,
     egfr: 28,
     allergies: ["Codeine"],
     current_meds: ["Lisinopril (10mg QD)", "Furosemide (40mg QD)"],
     rx_drug: "Ciprofloxacin",
     rx_dosage: 750,
+    rx_route: "Oral (PO)",
     rx_freq: "Twice daily (BID)",
     notes: "Complex urinary tract infection in an elderly patient with severe renal impairment (eGFR 28 mL/min). Prescribed unadjusted Ciprofloxacin 750mg BID."
   },
   nitrate_sildenafil: {
+    name: "Robert Chen",
     patient_id: "PAT-104",
     age: 62,
-    weight_kg: 71.0,
+    weight_kg: 82.0,
+    height_cm: 175.0,
     egfr: 78,
     allergies: ["Codeine"],
     current_meds: ["Nitroglycerin Sublingual", "Clopidogrel (75mg QD)", "Atorvastatin (40mg QHS)"],
     rx_drug: "Sildenafil",
     rx_dosage: 50,
+    rx_route: "Oral (PO)",
     rx_freq: "As needed (PRN)",
     notes: "Patient with CAD on sublingual Nitroglycerin requesting Sildenafil 50mg PRN for erectile dysfunction."
   },
   safe_routine: {
+    name: "David Miller",
     patient_id: "PAT-102",
     age: 34,
-    weight_kg: 62.0,
+    weight_kg: 72.0,
+    height_cm: 180.0,
     egfr: 95,
     allergies: ["None documented (NKDA)"],
     current_meds: ["Metformin (850mg BID)"],
     rx_drug: "Lisinopril",
     rx_dosage: 10,
+    rx_route: "Oral (PO)",
     rx_freq: "Once daily (QD)",
     notes: "Baseline diabetic nephroprotection initiation. Add Lisinopril 10mg once daily for normotensive microalbuminuria."
   }
@@ -130,22 +148,35 @@ let auditRecords = [
 document.addEventListener("DOMContentLoaded", () => {
   initLiveClock();
   checkBackendHealth();
+  populateDrugCatalog();
 
   // Check if we are on the sandbox workstation page
   const isSandboxPage = document.getElementById("tab-sandbox") !== null;
 
   if (isSandboxPage) {
     initPresetChips();
-    populateDrugCatalog();
     renderAuditTable();
 
-    // Check URL parameters for tab or scenario routing
+    // Check URL parameters or sessionStorage for custom intake
     const urlParams = new URLSearchParams(window.location.search);
     const tabParam = urlParams.get("tab");
+    const isCustom = urlParams.get("custom_intake");
     const scenarioParam = urlParams.get("scenario") || "warfarin_aspirin";
 
-    loadPresetScenario(scenarioParam);
-    runSafetyDiagnostics();
+    const savedIntake = sessionStorage.getItem("vitanova_custom_intake");
+    if (isCustom && savedIntake) {
+      try {
+        const customData = JSON.parse(savedIntake);
+        loadCustomPatientData(customData);
+        runSafetyDiagnostics();
+      } catch (e) {
+        loadPresetScenario(scenarioParam);
+        runSafetyDiagnostics();
+      }
+    } else {
+      loadPresetScenario(scenarioParam);
+      runSafetyDiagnostics();
+    }
 
     if (tabParam) {
       setTimeout(() => switchTab(tabParam), 50);
@@ -158,6 +189,292 @@ window.launchScenarioDirect = function(key) {
   if (!key) return;
   window.location.href = `sandbox.html?scenario=${encodeURIComponent(key)}`;
 };
+
+// Modal State & Management
+let modalAllergies = ["Penicillin", "Sulfa Drugs"];
+let modalActiveMeds = ["Warfarin (5mg QD)", "Lisinopril (10mg QD)", "Metoprolol Succinate (50mg QD)"];
+
+window.openPatientIntakeModal = function() {
+  const modal = document.getElementById("patientIntakeModal");
+  if (!modal) return;
+  modal.style.display = "flex";
+  
+  // Initialize with current active patient values
+  const nameEl = document.getElementById("modalPatientName");
+  if (nameEl) nameEl.value = activePatient.name || "Eleanor Vance";
+
+  const idEl = document.getElementById("modalPatientId");
+  if (idEl) idEl.value = activePatient.patient_id || "PAT-101";
+
+  const ageEl = document.getElementById("modalPatientAge");
+  if (ageEl) ageEl.value = activePatient.age || 74;
+
+  const weightEl = document.getElementById("modalPatientWeight");
+  if (weightEl) weightEl.value = activePatient.weight_kg || 68.5;
+
+  const heightEl = document.getElementById("modalPatientHeight");
+  if (heightEl) heightEl.value = activePatient.height_cm || 172.0;
+
+  const egfrEl = document.getElementById("modalPatientEgfr");
+  if (egfrEl) {
+    egfrEl.value = activePatient.egfr || 42;
+    updateModalEgfrLabel(activePatient.egfr || 42);
+  }
+
+  const rxDrugEl = document.getElementById("modalRxDrug");
+  if (rxDrugEl) rxDrugEl.value = activePatient.rx_drug || "Aspirin";
+
+  const rxDoseEl = document.getElementById("modalRxDosage");
+  if (rxDoseEl) rxDoseEl.value = activePatient.rx_dosage || 325;
+
+  const rxRouteEl = document.getElementById("modalRxRoute");
+  if (rxRouteEl) rxRouteEl.value = activePatient.rx_route || "Oral (PO)";
+
+  const rxFreqEl = document.getElementById("modalRxFreq");
+  if (rxFreqEl) rxFreqEl.value = activePatient.rx_freq || "Once daily (QD)";
+
+  const notesEl = document.getElementById("modalClinicalNotes");
+  if (notesEl) notesEl.value = activePatient.notes || "";
+
+  modalAllergies = [...activePatient.allergies];
+  modalActiveMeds = [...activePatient.current_meds];
+  renderModalAllergies();
+  renderModalMeds();
+  updateModalBmiAndEgfr();
+};
+
+window.closePatientIntakeModal = function() {
+  const modal = document.getElementById("patientIntakeModal");
+  if (modal) modal.style.display = "none";
+};
+
+window.fillModalPreset = function(key) {
+  const data = PRESET_SCENARIOS[key];
+  if (!data) return;
+
+  const nameEl = document.getElementById("modalPatientName");
+  if (nameEl) nameEl.value = data.name;
+
+  const idEl = document.getElementById("modalPatientId");
+  if (idEl) idEl.value = data.patient_id;
+
+  const ageEl = document.getElementById("modalPatientAge");
+  if (ageEl) ageEl.value = data.age;
+
+  const weightEl = document.getElementById("modalPatientWeight");
+  if (weightEl) weightEl.value = data.weight_kg;
+
+  const heightEl = document.getElementById("modalPatientHeight");
+  if (heightEl) heightEl.value = data.height_cm || 172.0;
+
+  const egfrEl = document.getElementById("modalPatientEgfr");
+  if (egfrEl) {
+    egfrEl.value = data.egfr;
+    updateModalEgfrLabel(data.egfr);
+  }
+
+  const rxDrugEl = document.getElementById("modalRxDrug");
+  if (rxDrugEl) rxDrugEl.value = data.rx_drug;
+
+  const rxDoseEl = document.getElementById("modalRxDosage");
+  if (rxDoseEl) rxDoseEl.value = data.rx_dosage;
+
+  const rxRouteEl = document.getElementById("modalRxRoute");
+  if (rxRouteEl) rxRouteEl.value = data.rx_route || "Oral (PO)";
+
+  const rxFreqEl = document.getElementById("modalRxFreq");
+  if (rxFreqEl) rxFreqEl.value = data.rx_freq;
+
+  const notesEl = document.getElementById("modalClinicalNotes");
+  if (notesEl) notesEl.value = data.notes;
+
+  modalAllergies = [...data.allergies];
+  modalActiveMeds = [...data.current_meds];
+  renderModalAllergies();
+  renderModalMeds();
+  updateModalBmiAndEgfr();
+};
+
+// Calculate Standard Metric BMI
+function calculateBmi(weightKg, heightCm) {
+  if (!weightKg || !heightCm || heightCm <= 0) return { bmi: "--", status: "Awaiting Vitals", colorClass: "text-muted" };
+  const heightM = heightCm / 100;
+  const bmiVal = (weightKg / (heightM * heightM)).toFixed(1);
+  const num = parseFloat(bmiVal);
+
+  if (num < 18.5) return { bmi: bmiVal, status: "Underweight (< 18.5)", colorClass: "text-amber" };
+  if (num <= 24.9) return { bmi: bmiVal, status: "Normal (18.5 - 24.9)", colorClass: "text-emerald" };
+  if (num <= 29.9) return { bmi: bmiVal, status: "Overweight (25 - 29.9)", colorClass: "text-amber" };
+  return { bmi: bmiVal, status: "Obese (≥ 30.0)", colorClass: "text-rose" };
+}
+
+window.updateModalBmiAndEgfr = function() {
+  const weight = parseFloat(document.getElementById("modalPatientWeight")?.value) || 0;
+  const height = parseFloat(document.getElementById("modalPatientHeight")?.value) || 0;
+  const bmiResult = calculateBmi(weight, height);
+
+  const valEl = document.getElementById("modalBmiValue");
+  const statEl = document.getElementById("modalBmiStatus");
+  if (valEl) valEl.textContent = bmiResult.bmi;
+  if (statEl) {
+    statEl.textContent = bmiResult.status;
+    statEl.className = `bmi-status ${bmiResult.colorClass}`;
+  }
+};
+
+window.updateModalEgfrLabel = function(val) {
+  val = parseInt(val, 10);
+  const tag = document.getElementById("modalEgfrTag");
+  if (!tag) return;
+  if (val >= 90) tag.textContent = `${val} mL/min (Stage 1 Normal Filtration)`;
+  else if (val >= 60) tag.textContent = `${val} mL/min (Stage 2 Mild CKD)`;
+  else if (val >= 45) tag.textContent = `${val} mL/min (Stage 3a Moderate CKD)`;
+  else if (val >= 30) tag.textContent = `${val} mL/min (Stage 3b Moderate-Severe CKD)`;
+  else if (val >= 15) tag.textContent = `${val} mL/min (Stage 4 Severe Renal Impairment)`;
+  else tag.textContent = `${val} mL/min (Stage 5 Kidney Failure / ESRD)`;
+};
+
+// Modal Allergies & Meds Tag Handlers
+function renderModalAllergies() {
+  const container = document.getElementById("modalAllergiesContainer");
+  if (!container) return;
+  container.innerHTML = modalAllergies.map((a, i) => `
+    <span class="tag-pill pill-allergy">
+      ${a} <button type="button" class="tag-del-btn" onclick="removeModalAllergyTag(${i})">&times;</button>
+    </span>
+  `).join("");
+}
+
+window.addModalAllergyTag = function() {
+  const input = document.getElementById("modalNewAllergyInput");
+  if (!input) return;
+  const val = input.value.trim();
+  if (val && !modalAllergies.includes(val)) {
+    modalAllergies.push(val);
+    renderModalAllergies();
+    input.value = "";
+  }
+};
+
+window.removeModalAllergyTag = function(idx) {
+  modalAllergies.splice(idx, 1);
+  renderModalAllergies();
+};
+
+function renderModalMeds() {
+  const container = document.getElementById("modalActiveMedsContainer");
+  if (!container) return;
+  container.innerHTML = modalActiveMeds.map((m, i) => `
+    <span class="tag-pill pill-med">
+      ${m} <button type="button" class="tag-del-btn" onclick="removeModalMedTag(${i})">&times;</button>
+    </span>
+  `).join("");
+}
+
+window.addModalMedTag = function() {
+  const input = document.getElementById("modalNewMedInput");
+  if (!input) return;
+  const val = input.value.trim();
+  if (val && !modalActiveMeds.includes(val)) {
+    modalActiveMeds.push(val);
+    renderModalMeds();
+    input.value = "";
+  }
+};
+
+window.removeModalMedTag = function(idx) {
+  modalActiveMeds.splice(idx, 1);
+  renderModalMeds();
+};
+
+// Submit Modal and Launch Sandbox
+window.submitModalAndLaunchSandbox = function() {
+  const name = document.getElementById("modalPatientName")?.value.trim() || "Eleanor Vance";
+  const id = document.getElementById("modalPatientId")?.value.trim() || "PAT-101";
+  const age = parseInt(document.getElementById("modalPatientAge")?.value, 10) || 50;
+  const weight = parseFloat(document.getElementById("modalPatientWeight")?.value) || 70.0;
+  const height = parseFloat(document.getElementById("modalPatientHeight")?.value) || 170.0;
+  const egfr = parseInt(document.getElementById("modalPatientEgfr")?.value, 10) || 60;
+  const drug = document.getElementById("modalRxDrug")?.value.trim() || "Aspirin";
+  const dosage = parseFloat(document.getElementById("modalRxDosage")?.value) || 325;
+  const route = document.getElementById("modalRxRoute")?.value || "Oral (PO)";
+  const freq = document.getElementById("modalRxFreq")?.value || "Once daily (QD)";
+  const notes = document.getElementById("modalClinicalNotes")?.value.trim() || "";
+
+  const customPatient = {
+    name,
+    patient_id: id,
+    age,
+    weight_kg: weight,
+    height_cm: height,
+    egfr,
+    allergies: [...modalAllergies],
+    current_meds: [...modalActiveMeds],
+    rx_drug: drug,
+    rx_dosage: dosage,
+    rx_route: route,
+    rx_freq: freq,
+    notes
+  };
+
+  sessionStorage.setItem("vitanova_custom_intake", JSON.stringify(customPatient));
+
+  const isSandboxPage = document.getElementById("tab-sandbox") !== null;
+  if (isSandboxPage) {
+    closePatientIntakeModal();
+    loadCustomPatientData(customPatient);
+    runSafetyDiagnostics();
+    showToast("Patient clinical intake updated and evaluated.", "success");
+  } else {
+    window.location.href = "sandbox.html?custom_intake=true";
+  }
+};
+
+function loadCustomPatientData(data) {
+  activePatient = JSON.parse(JSON.stringify(data));
+
+  const nameEl = document.getElementById("patientName");
+  if (nameEl) nameEl.value = data.name || "Eleanor Vance";
+
+  const patientIdEl = document.getElementById("patientId");
+  if (patientIdEl) patientIdEl.value = data.patient_id;
+
+  const badgeEl = document.getElementById("displayPatientBadge");
+  if (badgeEl) badgeEl.textContent = data.patient_id;
+
+  const ageEl = document.getElementById("patientAge");
+  if (ageEl) ageEl.value = data.age;
+
+  const weightEl = document.getElementById("patientWeight");
+  if (weightEl) weightEl.value = data.weight_kg;
+
+  const heightEl = document.getElementById("patientHeight");
+  if (heightEl) heightEl.value = data.height_cm || 172.0;
+
+  const egfrEl = document.getElementById("patientEgfr");
+  if (egfrEl) egfrEl.value = data.egfr;
+
+  const rxNameEl = document.getElementById("rxDrugName");
+  if (rxNameEl) rxNameEl.value = data.rx_drug;
+
+  const rxDoseEl = document.getElementById("rxDosage");
+  if (rxDoseEl) rxDoseEl.value = data.rx_dosage;
+
+  const rxRouteEl = document.getElementById("rxRoute");
+  if (rxRouteEl) rxRouteEl.value = data.rx_route || "Oral (PO)";
+
+  const rxFreqEl = document.getElementById("rxFrequency");
+  if (rxFreqEl) rxFreqEl.value = data.rx_freq;
+
+  const notesEl = document.getElementById("clinicalNotes");
+  if (notesEl) notesEl.value = data.notes;
+
+  handleEgfrSlider(data.egfr);
+  renderPatientPills();
+  renderActiveMeds();
+  updateEgfrCalculation();
+  handleDrugInputHint(data.rx_drug);
+}
 
 // Live UTC Clock in Footer
 function initLiveClock() {
@@ -226,6 +543,9 @@ function loadPresetScenario(key) {
 
   activePatient = JSON.parse(JSON.stringify(data));
 
+  const nameEl = document.getElementById("patientName");
+  if (nameEl) nameEl.value = data.name || "Eleanor Vance";
+
   const patientIdEl = document.getElementById("patientId");
   if (!patientIdEl) return;
 
@@ -239,6 +559,9 @@ function loadPresetScenario(key) {
   const weightEl = document.getElementById("patientWeight");
   if (weightEl) weightEl.value = data.weight_kg;
 
+  const heightEl = document.getElementById("patientHeight");
+  if (heightEl) heightEl.value = data.height_cm || 172.0;
+
   const egfrEl = document.getElementById("patientEgfr");
   if (egfrEl) egfrEl.value = data.egfr;
 
@@ -247,6 +570,9 @@ function loadPresetScenario(key) {
 
   const rxDoseEl = document.getElementById("rxDosage");
   if (rxDoseEl) rxDoseEl.value = data.rx_dosage;
+
+  const rxRouteEl = document.getElementById("rxRoute");
+  if (rxRouteEl) rxRouteEl.value = data.rx_route || "Oral (PO)";
 
   const rxFreqEl = document.getElementById("rxFrequency");
   if (rxFreqEl) rxFreqEl.value = data.rx_freq;
@@ -257,10 +583,25 @@ function loadPresetScenario(key) {
   handleEgfrSlider(data.egfr);
   renderPatientPills();
   renderActiveMeds();
+  updateEgfrCalculation();
   handleDrugInputHint(data.rx_drug);
 }
 
-// Renal eGFR Calculation & Staging
+// Renal eGFR & BMI Calculation in Workstation
+window.updateEgfrCalculation = function() {
+  const weight = parseFloat(document.getElementById("patientWeight")?.value) || 0;
+  const height = parseFloat(document.getElementById("patientHeight")?.value) || 0;
+  const bmiResult = calculateBmi(weight, height);
+
+  const valEl = document.getElementById("patientBmiValue");
+  const statEl = document.getElementById("patientBmiStatus");
+  if (valEl) valEl.textContent = bmiResult.bmi;
+  if (statEl) {
+    statEl.textContent = bmiResult.status;
+    statEl.className = `bmi-status ${bmiResult.colorClass}`;
+  }
+};
+
 window.handleEgfrSlider = function(val) {
   val = parseInt(val, 10);
   activePatient.egfr = val;
@@ -280,26 +621,11 @@ window.handleEgfrSlider = function(val) {
     tag.textContent = `${val} mL/min (Stage 3b Moderate-Severe)`;
     tag.style.color = "var(--amber-500)";
   } else if (val >= 15) {
-    tag.textContent = `${val} mL/min (Stage 4 Severe CKD)`;
-    tag.style.color = "var(--rose-400)";
-  } else {
-    tag.textContent = `${val} mL/min (Stage 5 Kidney Failure)`;
+    tag.textContent = `${val} mL/min (Stage 4 Severe)`;
     tag.style.color = "var(--rose-500)";
-  }
-};
-
-window.updateEgfrCalculation = function() {
-  const age = parseInt(document.getElementById("patientAge").value, 10) || 50;
-  const weight = parseFloat(document.getElementById("patientWeight").value) || 70;
-  // Dynamic Cockcroft-Gault / MDRD approximation
-  let computedEgfr = Math.round(((140 - age) * weight) / (72 * 1.1));
-  if (computedEgfr > 120) computedEgfr = 120;
-  if (computedEgfr < 10) computedEgfr = 10;
-  
-  const slider = document.getElementById("patientEgfr");
-  if (slider && !document.activeElement.isSameNode(slider)) {
-    slider.value = computedEgfr;
-    handleEgfrSlider(computedEgfr);
+  } else {
+    tag.textContent = `${val} mL/min (Stage 5 ESRD)`;
+    tag.style.color = "var(--rose-600)";
   }
 };
 
@@ -549,18 +875,21 @@ setInterval(checkBackendHealth, 12000);
 
 // Main Safety Diagnostics Execution
 window.runSafetyDiagnostics = async function() {
-  const drugName = document.getElementById("rxDrugName").value.trim();
-  const dosage = parseFloat(document.getElementById("rxDosage").value);
-  const patientId = document.getElementById("patientId").value.trim() || "PAT-101";
-  const age = parseInt(document.getElementById("patientAge").value, 10) || 50;
-  const weight = parseFloat(document.getElementById("patientWeight").value) || 70;
-  const egfr = parseInt(document.getElementById("patientEgfr").value, 10) || 60;
-  const freq = document.getElementById("rxFrequency").value;
-  const notes = document.getElementById("clinicalNotes").value.trim();
+  const drugName = document.getElementById("rxDrugName")?.value.trim() || "";
+  const dosage = parseFloat(document.getElementById("rxDosage")?.value);
+  const patientId = document.getElementById("patientId")?.value.trim() || "PAT-101";
+  const patientName = document.getElementById("patientName")?.value.trim() || activePatient.name || "Eleanor Vance";
+  const age = parseInt(document.getElementById("patientAge")?.value, 10) || 50;
+  const weight = parseFloat(document.getElementById("patientWeight")?.value) || 70;
+  const height = parseFloat(document.getElementById("patientHeight")?.value) || 170;
+  const egfr = parseInt(document.getElementById("patientEgfr")?.value, 10) || 60;
+  const route = document.getElementById("rxRoute")?.value || "Oral (PO)";
+  const freq = document.getElementById("rxFrequency")?.value || "Once daily (QD)";
+  const notes = document.getElementById("clinicalNotes")?.value.trim() || "";
 
   if (!drugName) {
     showToast("Please specify a prescribed drug name.", "error");
-    document.getElementById("rxDrugName").focus();
+    document.getElementById("rxDrugName")?.focus();
     return;
   }
 
@@ -576,11 +905,15 @@ window.runSafetyDiagnostics = async function() {
   if (label) label.textContent = "Evaluating Pharmacological Safety...";
 
   const startTime = performance.now();
+  const bmiCalc = calculateBmi(weight, height);
 
   const payload = {
     patient_id: patientId,
+    patient_name: patientName,
     age: age,
     weight_kg: weight,
+    height_cm: height,
+    bmi: parseFloat(bmiCalc.bmi) || null,
     creatinine_clearance_ml_min: egfr,
     allergies: activePatient.allergies.filter(a => !a.includes("None")),
     conditions: ["Monitored Patient"],
@@ -589,7 +922,7 @@ window.runSafetyDiagnostics = async function() {
       drug_name: drugName,
       dosage_mg: isNaN(dosage) ? null : dosage,
       frequency: freq,
-      route: "Oral"
+      route: route
     },
     clinical_notes: notes || null
   };
@@ -1140,15 +1473,30 @@ window.downloadFhirJsonReport = function() {
 window.printRxSafetySlip = function() {
   if (!currentAssessment) return;
 
-  document.getElementById("printPatientId").textContent = document.getElementById("patientId").value;
-  document.getElementById("printAgeWeight").textContent = `${document.getElementById("patientAge").value} Yrs / ${document.getElementById("patientWeight").value} kg`;
-  document.getElementById("printDrugName").textContent = `${document.getElementById("rxDrugName").value} ${document.getElementById("rxDosage").value} mg`;
-  document.getElementById("printFrequency").textContent = document.getElementById("rxFrequency").value;
+  const name = document.getElementById("patientName")?.value || activePatient.name || "Eleanor Vance";
+  const pId = document.getElementById("patientId")?.value || activePatient.patient_id || "PAT-101";
+  const age = document.getElementById("patientAge")?.value || activePatient.age || 74;
+  const weight = document.getElementById("patientWeight")?.value || activePatient.weight_kg || 68.5;
+  const height = document.getElementById("patientHeight")?.value || activePatient.height_cm || 172.0;
+  const bmiVal = calculateBmi(parseFloat(weight), parseFloat(height)).bmi;
+
+  const drug = document.getElementById("rxDrugName")?.value || activePatient.rx_drug || "Aspirin";
+  const dose = document.getElementById("rxDosage")?.value || activePatient.rx_dosage || 325;
+  const route = document.getElementById("rxRoute")?.value || activePatient.rx_route || "Oral (PO)";
+  const freq = document.getElementById("rxFrequency")?.value || activePatient.rx_freq || "Once daily (QD)";
+
+  const printNameEl = document.getElementById("printPatientName");
+  if (printNameEl) printNameEl.textContent = name;
+
+  document.getElementById("printPatientId").textContent = pId;
+  document.getElementById("printAgeWeight").textContent = `${age} Yrs / ${weight} kg / ${height} cm (BMI: ${bmiVal})`;
+  document.getElementById("printDrugName").textContent = `${drug} ${dose} mg (${route})`;
+  document.getElementById("printFrequency").textContent = freq;
   document.getElementById("printStatus").textContent = currentAssessment.status;
   document.getElementById("printRiskScore").textContent = `${currentAssessment.risk_score} / 100`;
   document.getElementById("printAuditId").textContent = currentAssessment.check_id;
   document.getElementById("printTimestamp").textContent = new Date().toISOString().replace("T", " ").substring(0, 19) + " UTC";
-  document.getElementById("printGuidance").textContent = currentAssessment.recommendations.join(" ");
+  document.getElementById("printGuidance").textContent = currentAssessment.recommendations ? currentAssessment.recommendations.join(" ") : "";
 
   window.print();
 };

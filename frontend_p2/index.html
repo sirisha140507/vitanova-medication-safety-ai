@@ -58,10 +58,10 @@
           <svg id="iconAudioOff" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display: none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
         </button>
 
-        <!-- CTA Dark Glossy Capsule (Redirects to Sandbox) -->
-        <a href="sandbox.html" class="btn-dark-capsule">
+        <!-- CTA Dark Glossy Capsule (Opens Patient Intake Modal) -->
+        <button type="button" class="btn-dark-capsule" onclick="openPatientIntakeModal()">
           <span>Launch CDSS</span>
-        </a>
+        </button>
       </div>
     </nav>
   </header>
@@ -101,10 +101,10 @@
 
           <!-- Hero CTA Actions -->
           <div class="hero-actions-row">
-            <a href="sandbox.html" class="btn-hero-dark">
+            <button type="button" class="btn-hero-dark" onclick="openPatientIntakeModal()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
               <span>Prescribing Sandbox</span>
-            </a>
+            </button>
             <a href="sandbox.html?tab=knowledge-graph" class="btn-hero-light">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
               <span>Knowledge Graph</span>
@@ -228,7 +228,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           </div>
           <h3 class="pipe-title">EHR Ingestion</h3>
-          <p class="pipe-desc">Aggregates active prescriptions, chronic diagnoses, renal eGFR values, age, and documented allergies into structured patient models.</p>
+          <p class="pipe-desc">Aggregates active prescriptions, chronic diagnoses, renal eGFR values, age, weight, height, and allergies into structured patient models.</p>
           <div class="pipe-footer-tag">FHIR / Pydantic Schemas</div>
         </div>
 
@@ -245,7 +245,7 @@
         <div class="pipe-card">
           <div class="pipe-number text-amber">03</div>
           <div class="pipe-icon-box text-amber">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </div>
           <h3 class="pipe-title">DDI &amp; Rules Matrix</h3>
           <p class="pipe-desc">Evaluates 18,500+ pairwise interactions, duplicate NSAID therapies, pediatric mg/kg thresholds, and Beers criteria for elderly patients.</p>
@@ -274,15 +274,197 @@
           <p class="cta-sub">Open the interactive clinical prescribing sandbox to evaluate patient profiles, renal adjustments, and DDI warnings.</p>
         </div>
         <div class="cta-banner-right">
-          <a href="sandbox.html" class="btn-cta-large">
-            <span>Launch Clinical Sandbox</span>
+          <button type="button" class="btn-cta-large" onclick="openPatientIntakeModal()">
+            <span>Enter Patient Details &amp; Prescribe</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
+          </button>
         </div>
       </div>
     </section>
 
   </main>
+
+  <!-- ====================================================================
+       INTERACTIVE PATIENT INTAKE & PRESCRIPTION MODAL
+       ==================================================================== -->
+  <div class="modal-backdrop" id="patientIntakeModal" style="display: none;">
+    <div class="modal-dialog-large">
+      <div class="modal-header-clean">
+        <div class="modal-title-wrap">
+          <div class="modal-icon-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+          </div>
+          <div>
+            <h3 class="modal-title-clean">Patient Clinical Intake &amp; Prescription Order</h3>
+            <p class="modal-sub-clean">Enter patient biometrics and order parameters for real-time BioBERT &amp; DDI safety analysis.</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closePatientIntakeModal()">&times;</button>
+      </div>
+
+      <div class="modal-body-clean scrollable-modal-body">
+        
+        <!-- Preset Quick Bar -->
+        <div class="modal-quick-presets">
+          <span class="quick-preset-label">Quick Clinical Presets:</span>
+          <div class="quick-preset-chips">
+            <button type="button" class="mini-preset-btn" onclick="fillModalPreset('warfarin_aspirin')">Warfarin + Aspirin (DDI)</button>
+            <button type="button" class="mini-preset-btn" onclick="fillModalPreset('penicillin_amox')">Penicillin Allergy</button>
+            <button type="button" class="mini-preset-btn" onclick="fillModalPreset('cipro_renal')">Geriatric Renal Overdose</button>
+            <button type="button" class="mini-preset-btn" onclick="fillModalPreset('nitrate_sildenafil')">Nitrate + Sildenafil</button>
+            <button type="button" class="mini-preset-btn" onclick="fillModalPreset('safe_routine')">Safe Routine</button>
+          </div>
+        </div>
+
+        <!-- Section 1: Patient Demographics & Standard Biometric Units -->
+        <div class="modal-section-group mt-3">
+          <div class="modal-section-title">
+            <span class="section-step-num">1</span>
+            <span>Patient Identity &amp; Standard Biometric Vitals</span>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-group">
+              <label>Patient Full Name <span class="req">*</span></label>
+              <input type="text" id="modalPatientName" class="clean-input font-bold" value="Eleanor Vance" placeholder="e.g. Eleanor Vance" />
+            </div>
+            <div class="form-group">
+              <label>Patient ID / MRN</label>
+              <input type="text" id="modalPatientId" class="clean-input" value="PAT-101" placeholder="e.g. PAT-101" />
+            </div>
+            <div class="form-group">
+              <label>Age (Years) <span class="req">*</span></label>
+              <div class="input-with-unit">
+                <input type="number" id="modalPatientAge" class="clean-input" value="74" min="0" max="125" oninput="updateModalBmiAndEgfr()" />
+                <span class="unit-badge">Years</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row-3 mt-3">
+            <div class="form-group">
+              <label>Weight (Standard kg) <span class="req">*</span></label>
+              <div class="input-with-unit">
+                <input type="number" id="modalPatientWeight" class="clean-input" value="68.5" step="0.1" min="1" max="400" oninput="updateModalBmiAndEgfr()" />
+                <span class="unit-badge">kg</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Height (Standard cm) <span class="req">*</span></label>
+              <div class="input-with-unit">
+                <input type="number" id="modalPatientHeight" class="clean-input" value="172" step="0.5" min="30" max="250" oninput="updateModalBmiAndEgfr()" />
+                <span class="unit-badge">cm</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Calculated BMI Metric</label>
+              <div class="bmi-display-box" id="modalBmiBox">
+                <span class="bmi-num" id="modalBmiValue">23.2</span>
+                <span class="bmi-status text-emerald" id="modalBmiStatus">Normal (18.5 - 24.9)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Renal Filtration Rate (eGFR) -->
+          <div class="form-group mt-3">
+            <div class="label-split">
+              <label>Renal Clearance / eGFR (Kidney Function)</label>
+              <span class="egfr-tag" id="modalEgfrTag">42 mL/min (Stage 3b Moderate-Severe CKD)</span>
+            </div>
+            <div class="slider-box">
+              <input type="range" id="modalPatientEgfr" min="10" max="120" value="42" class="clean-range" oninput="updateModalEgfrLabel(this.value)" />
+              <div class="slider-ticks">
+                <span>15 (ESRD)</span>
+                <span>30 (Severe)</span>
+                <span>60 (Moderate)</span>
+                <span>90+ (Normal)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Documented Allergies -->
+          <div class="form-group mt-3">
+            <label>Documented Patient Allergies</label>
+            <div class="tags-container" id="modalAllergiesContainer"></div>
+            <div class="tag-input-row">
+              <input type="text" id="modalNewAllergyInput" class="clean-input tag-input-field" placeholder="Add allergy (e.g. Penicillin, Sulfa) and press Enter" />
+              <button type="button" class="btn-tag-add" onclick="addModalAllergyTag()">Add Tag</button>
+            </div>
+          </div>
+
+          <!-- Active Medications (EHR) -->
+          <div class="form-group mt-3">
+            <label>Current Active Medications (EHR Chart)</label>
+            <div class="tags-container" id="modalActiveMedsContainer"></div>
+            <div class="tag-input-row">
+              <input type="text" id="modalNewMedInput" class="clean-input tag-input-field" placeholder="Add active medication (e.g. Warfarin 5mg QD)" />
+              <button type="button" class="btn-tag-add" onclick="addModalMedTag()">Add Med</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: New Prescription Order & Dosage -->
+        <div class="modal-section-group mt-4">
+          <div class="modal-section-title">
+            <span class="section-step-num">2</span>
+            <span>New Prescription Order &amp; Dosage Amount</span>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-group">
+              <label>Prescribed Drug Name <span class="req">*</span></label>
+              <input type="text" id="modalRxDrug" class="clean-input font-bold" value="Aspirin" placeholder="e.g. Aspirin, Amoxicillin" list="drugCatalogList" />
+              <datalist id="drugCatalogList"></datalist>
+            </div>
+            <div class="form-group">
+              <label>Dosage Amount (mg) <span class="req">*</span></label>
+              <div class="input-with-unit">
+                <input type="number" id="modalRxDosage" class="clean-input" value="325" placeholder="e.g. 325" />
+                <span class="unit-badge">mg</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Administration Route</label>
+              <select id="modalRxRoute" class="clean-input">
+                <option value="Oral (PO)" selected>Oral (PO)</option>
+                <option value="Intravenous (IV)">Intravenous (IV)</option>
+                <option value="Sublingual (SL)">Sublingual (SL)</option>
+                <option value="Inhalation">Inhalation</option>
+                <option value="Subcutaneous (SC)">Subcutaneous (SC)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2 mt-3">
+            <div class="form-group">
+              <label>Dosing Frequency</label>
+              <select id="modalRxFreq" class="clean-input">
+                <option value="Once daily (QD)" selected>Once daily (QD)</option>
+                <option value="Twice daily (BID)">Twice daily (BID)</option>
+                <option value="Three times daily (TID)">Three times daily (TID)</option>
+                <option value="Four times daily (QID)">Four times daily (QID)</option>
+                <option value="As needed (PRN)">As needed (PRN)</option>
+                <option value="At bedtime (QHS)">At bedtime (QHS)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Clinical Notes / Consultation Free-Text (for BioBERT Parser)</label>
+              <input type="text" id="modalClinicalNotes" class="clean-input" value="Patient with chronic AFib on Warfarin presents with headache. Prescribed Aspirin 325mg daily." placeholder="Document symptoms, indication, or free-text rationale..." />
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer-clean">
+        <button type="button" class="btn-action-outline" onclick="closePatientIntakeModal()">Cancel</button>
+        <button type="button" class="btn-hero-dark" onclick="submitModalAndLaunchSandbox()">
+          <span>Launch AI Safety Evaluation</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Clean Footer -->
   <footer class="clean-footer">
